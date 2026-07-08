@@ -1,0 +1,151 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../../assets/fonts/Inter.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: .1rem solid #14141436;
+    display: none;
+    transform: translateY(-60px);
+    font-family: "Inter", sans-serif;
+  
+}
+
+
+.add-property {
+    background: #41605B;
+    color: #F4F0E5;
+    padding: .5rem 1.2rem;
+    border-radius: .5rem;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    white-space: nowrap;
+    padding: .6rem 1rem;
+    
+}
+
+.add-property img{
+    width: 15px;
+    border-radius: 50%;
+}
+
+.search {
+    background: none;
+    color: #4D7B69;
+    padding: .5rem 1.2rem;
+    border-radius: .3rem;
+    border: 1px solid #4D7B69;
+}
+
+
+.search img{
+    width: 20px;
+    height: 20px;
+}
+
+.navbar {
+    max-width: 1440px;
+    height: 90px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    position: relative;
+    background: #B9C3BB;
+}
+
+
+.show {
+    animation: navReveal .7s cubic-bezier(.22,1,.36,1) forwards;
+    display: block;
+}
+
+@keyframes navReveal {
+    from {
+        opacity: 1;
+        transform: translateY(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo img {
+    height: 42px;
+    display: block;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    list-style: none;
+}
+
+.navigation li {
+    display: flex;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+}
+
+.navigation a,
+.navigation button {
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    font-size: 1rem;
+    font-weight: 600;
+    color: #183D36;
+
+    text-decoration: none;
+
+    transition: color .2s ease;
+}
+
+.navigation a:hover,
+.navigation button:hover {
+    color: #4D7B69;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.actions a,
+.actions button {
+    border: none;
+    cursor: pointer;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+
+.actions a{
+    text-decoration: none;
+    color: #183D36;
+    font-weight: 500;
+    font-family: "Inter", sans-serif;
+}
+

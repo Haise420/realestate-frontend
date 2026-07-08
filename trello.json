@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "name": "🟥 Create Property (Frontend + API Integration)",
+      "desc": "3-step forma za kreiranje nekretnine sa dinamičkim poljima i uploadom slika.",
+      "checklists": [
+        {
+          "name": "STEP 1 - Type Selection",
+          "checkItems": [
+            { "name": "Fetch /choices endpoint" },
+            { "name": "Render TYPE selection UI" },
+            { "name": "Handle type change + reset form" },
+            { "name": "Apply default category_map logic" }
+          ]
+        }
+      ]
+    }
+  ]
+}

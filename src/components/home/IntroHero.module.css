@@ -1,0 +1,178 @@
+@font-face {
+    font-family: "Recoleta";
+    src: url("../../assets/fonts/Recoleta.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+body{
+    background: #B9C3BB;
+}
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+     margin-top: 12rem;
+
+}
+
+.content h1 {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    font-family: "Recoleta", serif;
+    color:#183D36;
+    animation: wipe 1.3s ease forwards,
+                fallDownR .7s ease-out forwards 4.2s;
+}
+
+.dot {
+    opacity: 0;
+    display: inline-block;
+    animation: dotPop .8s ease forwards;
+    animation-delay: 1.1s;
+}
+
+.content p {
+    text-align: center;
+    margin-bottom: 3rem;
+    width: 380px;
+    animation: fadeIn 0.5s ease-out forwards,
+                fallDown .7s ease-out forwards 4.2s;
+}
+
+.crate {
+    width: 100%;
+    max-width: 1000px;
+    transform-origin: center bottom;
+    animation:
+        popIn 1.5s ease-out forwards,
+        crateFlip .55s ease-in forwards 4.5s;
+}
+
+@keyframes popIn {
+    from {
+        transform: translateY(250px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fallDown {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    15% {
+        transform: translateY(0) rotate(-2deg) scale(1);
+        opacity: 0.8;
+    }
+
+    25% {
+        transform: translateY(40px) rotate(-4deg) scale(0.99);
+        opacity: 0.4;
+    }
+
+    70% {
+        transform: translateY(220px) rotate(-8deg) scale(0.96);
+        opacity: .2;
+    }
+
+    100% {
+        transform: translateY(420px) rotate(-10deg) scale(0.92);
+        opacity: 0;
+    }
+}
+
+@keyframes fallDownR {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    15% {
+        transform: translateY(0) rotate(2deg) scale(1);
+        opacity: 0.6;
+    }
+
+    25% {
+        transform: translateY(40px) rotate(4deg) scale(0.99);
+        opacity: 0.3;
+    }
+
+    70% {
+        transform: translateY(220px) rotate(8deg) scale(0.76);
+        opacity: .2;
+    }
+
+    100% {
+        transform: translateY(420px) rotate(10deg) scale(0.62);
+        opacity: 0;
+    }
+}
+
+@keyframes crateFlip {
+    0% {
+        transform: translateY(0) rotateX(0deg);
+    }
+    
+
+    100% {
+        transform: translateY(-80px) rotateX(90deg);
+        opacity: 0;
+    }
+}
+
+
+@keyframes wipe {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0% 0 0); /* ostavi sakrivenu tačku */
+    }
+}
+
+@keyframes dotPop {
+    0% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    70% {
+        transform: translateY(-10px) scale(1.2);
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
