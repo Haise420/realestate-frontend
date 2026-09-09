@@ -1,0 +1,61 @@
+.propertyTypeWrap{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.propertyTypeWrap h3{
+    margin: 0;
+}
+
+
+.propertyType{
+    display: flex;
+    gap: 15px;
+
+}
+
+
+.propertyType button {
+  padding: 8px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid #D7D1C3;
+  border-radius: 8px;
+  background: #FFFDF7;
+
+  color: #141414;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.propertyType button svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.propertyType button:hover {
+  border-color: #166456;
+}
+
+.propertyType button.selected{
+    border: 1px solid #166456;
+    color: #166456;
+}
+
+.propertyType button.selected svg{
+  color: #166456;
+}

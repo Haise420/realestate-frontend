@@ -1,0 +1,19 @@
+.button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border: 1px solid #3d302921;
+    z-index: 10;
+    background: #FFFDF7;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.button img{ 
+    width: 20px;
+    height: 17px;
+}

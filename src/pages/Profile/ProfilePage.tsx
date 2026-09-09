@@ -1,236 +1,386 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import api from "../../api/axios";
 import { getMe, logout } from "../../api/auth";
 
+import Navbar from "../../components/navigation/Navbar";
+import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
+
+import styles from "./ProfilePage.module.css";
+
 type User = {
-  email: string;
-  first_name?: string;
-  last_name?: string;
-  cell_phone?: string;
-  address?: string;
-  city?: string;
-  postal_code?: string;
-  client_type?: string;
+    email: string;
+    first_name?: string;
+    last_name?: string;
+    cell_phone?: string;
+    address?: string;
+    city?: string;
+    postal_code?: string;
+    client_type?: string;
+};
+
+type FormData = User;
+
+type Choice = {
+    value: string;
+    label: string;
+};
+
+type Choices = {
+    gradovi?: Choice[] | Record<string, string>;
+    KLIJENT?: Choice[] | Record<string, string>;
 };
 
 export default function ProfilePage() {
-  const navigate = useNavigate();
+    const [user, setUser] = useState<User | null>(null);
 
-  const [user, setUser] = useState<User | null>(null);
-  const [form, setForm] = useState<User>({ email: "" });
-  const [loading, setLoading] = useState(true);
-  const [editing, setEditing] = useState(false);
+    const [form, setForm] = useState<FormData>({
+        email: "",
+        first_name: "",
+        last_name: "",
+        cell_phone: "",
+        address: "",
+        city: "",
+        postal_code: "",
+        client_type: "",
+    });
 
-  const [choices, setChoices] = useState<any>({});
+    const [loading, setLoading] = useState(true);
+    const [editing, setEditing] = useState(false);
 
-  useEffect(() => {
-    const fetchChoices = async () => {
-      const res = await api.get("choices/");
-      setChoices(res.data);
+    const [choices, setChoices] = useState<Choices>({});
+
+    useEffect(() => {
+        const fetchChoices = async () => {
+            try {
+                const res = await api.get("choices/");
+                console.log("CHOICES RESPONSE:", res.data);
+                setChoices(res.data);
+            } catch (err) {
+                console.error(
+                    "GREŠKA PRI UČITAVANJU CHOICES:",
+                    err
+                );
+            }
+        };
+
+        fetchChoices();
+    }, []);
+
+    useEffect(() => {
+        getMe()
+            .then((res) => {
+                setUser(res.data);
+                setForm(res.data);
+            })
+            .catch((err) => {
+                console.error(
+                    "GREŠKA PRI UČITAVANJU PROFILA:",
+                    err
+                );
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, []);
+
+    const handleChange = (
+        e: React.ChangeEvent<
+            HTMLInputElement | HTMLSelectElement
+        >
+    ) => {
+        setForm((prev) => ({
+            ...prev,
+            [e.target.name]: e.target.value,
+        }));
     };
 
-    fetchChoices();
-  }, []);
+    const handleSave = async () => {
+        try {
+            await api.patch("/auth/me/", form);
 
+            setUser(form);
+            setEditing(false);
+        } catch (err) {
+            console.error(
+                "GREŠKA PRI ČUVANJU PROFILA:",
+                err
+            );
+        }
+    };
 
-  const styles = {
-  container: {
-    minHeight: "100vh",
-    background: "#f5f7fa",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  card: {
-    background: "white",
-    padding: "30px",
-    borderRadius: "12px",
-    width: "100%",
-    maxWidth: "600px",
-    boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
-  },
-  title: {
-    marginBottom: "20px",
-    fontSize: "24px",
-    fontWeight: "600",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: "15px",
-  },
-  field: {
-    display: "flex",
-    flexDirection: "column" as const,
-  },
-  label: {
-    marginBottom: "5px",
-    fontSize: "14px",
-    color: "#555",
-  },
-  input: {
-    padding: "10px",
-    borderRadius: "6px",
-    border: "1px solid #ddd",
-    outline: "none",
-    fontSize: "14px",
-    background: "#f9f9f9",
-  },
-  inputActive: {
-    background: "white",
-    border: "1px solid rgb(37, 99, 235)",
-  },
-  actions: {
-    marginTop: "25px",
-    display: "flex",
-    gap: "10px",
-    flexWrap: "wrap" as const,
-  },
-  primaryBtn: {
-    background: "#0070f3",
-    color: "white",
-    border: "none",
-    padding: "10px 15px",
-    borderRadius: "6px",
-    cursor: "pointer",
-  },
-  secondaryBtn: {
-    background: "#eee",
-    border: "none",
-    padding: "10px 15px",
-    borderRadius: "6px",
-    cursor: "pointer",
-  },
-  dangerBtn: {
-    background: "#e53935",
-    color: "white",
-    border: "none",
-    padding: "10px 15px",
-    borderRadius: "6px",
-    cursor: "pointer",
-  },
-};
+    const handleLogout = () => {
+        logout();
+        window.location.href = "/";
+    };
 
-  const renderField = (label: string, name: keyof User, disabledEmail = false) => (
-  <div style={styles.field}>
-  <label style={styles.label}>{label}</label>
+    const getChoiceLabel = (
+        choicesData:
+            | Choice[]
+            | Record<string, string>
+            | undefined,
+        value: string
+    ) => {
+        if (!choicesData) {
+            return value;
+        }
 
-  {name === "city" ? (
-    <select
-      name="city"
-      value={(form.city as string) || ""}
-      onChange={handleChange}
-      disabled={!editing}
-      style={{
-        ...styles.input,
-        ...(editing ? styles.inputActive : {}),
-      }}
-    >
-      <option value="">-- Izaberite grad --</option>
+        if (Array.isArray(choicesData)) {
+            const option = choicesData.find(
+                (item) => item.value === value
+            );
 
-      {Array.isArray(choices?.gradovi)
-        ? choices.gradovi.map((opt: any) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))
-        : Object.entries(choices?.gradovi || {}).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label as string}
-            </option>
-          ))}
-    </select>
-  ) : (
-    <input
-      name={name}
-      value={(form[name] as string) || ""}
-      onChange={handleChange}
-      disabled={!editing || disabledEmail}
-      style={{
-        ...styles.input,
-        ...(editing && !disabledEmail ? styles.inputActive : {}),
-      }}
-    />
-  )}
-</div>
-);
+            return option?.label ?? value;
+        }
 
-  useEffect(() => {
-    getMe()
-      .then((res) => {
-        setUser(res.data);
-        setForm(res.data);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+        return choicesData[value] ?? value;
+    };
 
-  const handleChange = (
-  e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-) => {
-  setForm({
-    ...form,
-    [e.target.name]: e.target.value,
-  });
-};
+    const renderField = (
+        label: string,
+        name: keyof User,
+        disabled = false
+    ) => {
+        const value = (form[name] as string) || "";
 
-  const handleSave = async () => {
-    try {
-      await api.patch("/auth/me/", form);
-      setUser(form);
-      setEditing(false);
-    } catch (err) {
-      console.error(err);
+        if (name === "client_type") {
+            const clientTypeLabel = getChoiceLabel(
+                choices.KLIJENT,
+                value
+            );
+
+            return (
+                <div className={styles.field}>
+                    <label htmlFor={name}>
+                        {label}
+                    </label>
+
+                    <input
+                        id={name}
+                        name={name}
+                        value={clientTypeLabel}
+                        disabled
+                        readOnly
+                        className={styles.input}
+                    />
+                </div>
+            );
+        }
+
+    // ostatak tvoje postojeće logike...
+
+        if (name === "city") {
+            return (
+                <div className={styles.field}>
+                    <label htmlFor={name}>
+                        {label}
+                    </label>
+
+                    <select
+                        id={name}
+                        name={name}
+                        value={value}
+                        onChange={handleChange}
+                        disabled={!editing || disabled}
+                        className={
+                            editing && !disabled
+                                ? styles.inputActive
+                                : styles.input
+                        }
+                    >
+                        <option value="">
+                            -- Izaberite grad --
+                        </option>
+
+                        {Array.isArray(
+                            choices.gradovi
+                        )
+                            ? choices.gradovi.map(
+                                  (option) => (
+                                      <option
+                                          key={
+                                              option.value
+                                          }
+                                          value={
+                                              option.value
+                                          }
+                                      >
+                                          {
+                                              option.label
+                                          }
+                                      </option>
+                                  )
+                              )
+                            : Object.entries(
+                                  choices.gradovi || {}
+                              ).map(
+                                  ([value, label]) => (
+                                      <option
+                                          key={value}
+                                          value={value}
+                                      >
+                                          {label}
+                                      </option>
+                                  )
+                              )}
+                    </select>
+                </div>
+            );
+        }
+
+        return (
+            <div className={styles.field}>
+                <label htmlFor={name}>
+                    {label}
+                </label>
+
+                <input
+                    id={name}
+                    name={name}
+                    value={value}
+                    onChange={handleChange}
+                    disabled={
+                        !editing || disabled
+                    }
+                    className={
+                        editing && !disabled
+                            ? styles.inputActive
+                            : styles.input
+                    }
+                />
+            </div>
+        );
+    };
+
+    if (loading) {
+        return (
+            <div className={styles.loading}>
+                Učitavanje...
+            </div>
+        );
     }
-  };
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+    if (!user) {
+        return (
+            <div className={styles.loading}>
+                Nema podataka o korisniku.
+            </div>
+        );
+    }
 
-  if (loading) return <p>Loading...</p>;
-  if (!user) return <p>Nema podataka</p>;
+    return (
+        <>
+            <Navbar
+                introFinished={true}
+                config={marketplaceNavbar}
+            />
 
-return (
-  <div style={styles.container}>
-    <div style={styles.card}>
-      <h1 style={styles.title}>Profil</h1>
+            <main className={styles.page}>
+                <section className={styles.card}>
+                    <h1>Moj profil</h1>
 
-      <div style={styles.grid}>
-        {renderField("Email", "email", true)}
-        {renderField("Ime", "first_name")}
-        {renderField("Prezime", "last_name")}
-        {renderField("Telefon", "cell_phone")}
-        {renderField("Adresa", "address")}
-        {renderField("Grad", "city")}
-        {renderField("Poštanski broj", "postal_code")}
-        {renderField("Tip klijenta", "client_type")}
-      </div>
+                    <p className={styles.subtitle}>
+                        Pregledajte i izmenite podatke
+                        svog naloga.
+                    </p>
 
-      <div style={styles.actions}>
-        {!editing ? (
-          <button style={styles.primaryBtn} onClick={() => setEditing(true)}>
-            Izmeni profil
-          </button>
-        ) : (
-          <>
-            <button style={styles.primaryBtn} onClick={handleSave}>
-              Sačuvaj
-            </button>
-            <button style={styles.secondaryBtn} onClick={() => setEditing(false)}>
-              Otkaži
-            </button>
-          </>
-        )}
+                    <div className={styles.grid}>
+                        {renderField(
+                            "Email",
+                            "email",
+                            true
+                        )}
 
-        <button style={styles.dangerBtn} onClick={handleLogout}>
-          Logout
-        </button>
-      </div>
-    </div>
-  </div>
-);
-};
+                        {renderField(
+                            "Ime",
+                            "first_name"
+                        )}
+
+                        {renderField(
+                            "Prezime",
+                            "last_name"
+                        )}
+
+                        {renderField(
+                            "Telefon",
+                            "cell_phone"
+                        )}
+
+                        {renderField(
+                            "Adresa",
+                            "address"
+                        )}
+
+                        {renderField(
+                            "Grad",
+                            "city"
+                        )}
+
+                        {renderField(
+                            "Poštanski broj",
+                            "postal_code"
+                        )}
+
+                        {renderField(
+                            "Tip klijenta",
+                            "client_type",
+                            true
+                        )}
+                    </div>
+
+                    <div className={styles.actions}>
+                        {!editing ? (
+                            <button
+                                type="button"
+                                className={
+                                    styles.primaryButton
+                                }
+                                onClick={() =>
+                                    setEditing(true)
+                                }
+                            >
+                                Izmeni profil
+                            </button>
+                        ) : (
+                            <>
+                                <button
+                                    type="button"
+                                    className={
+                                        styles.primaryButton
+                                    }
+                                    onClick={
+                                        handleSave
+                                    }
+                                >
+                                    Sačuvaj
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className={
+                                        styles.secondaryButton
+                                    }
+                                    onClick={() =>
+                                        setEditing(false)
+                                    }
+                                >
+                                    Otkaži
+                                </button>
+                            </>
+                        )}
+
+                        <button
+                            type="button"
+                            className={
+                                styles.dangerButton
+                            }
+                            onClick={handleLogout}
+                        >
+                            Odjavi se
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </>
+    );
+}

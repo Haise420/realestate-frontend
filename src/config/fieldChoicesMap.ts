@@ -8,14 +8,14 @@ export const FIELD_CHOICES_MAP: Record<string, string> = {
 
   public_transport: "gradski_prevoz",
   heating_type: "grejanje",
-
+  structure: "struktura_choices",
   property_condition: "stanje_nekretnine",
   terrain: "teren",
-
+  orientation: "orijentacija_choices",
   additional_equipment: "dodatna_opremljenost",
   technical_equipment: "tehnicka_opremljenost",
   additional_furnishing: "sigurnosna_oprema",
-
+  furnished: "furnished_choices",
   client_type: "klijent",
 
   sewage_system: "kanalizacija",

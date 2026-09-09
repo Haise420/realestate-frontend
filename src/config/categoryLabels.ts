@@ -6,7 +6,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   jednosoban_stan: "Jednosoban stan",
   dvosoban_stan: "Dvosoban stan",
   trosoban_stan: "Trosoban stan",
-  cetvorosoban_stan: "Cetvorosoban stan",
+  cetvorosoban_stan: "Četvorosoban stan",
   petosoban_stan: "Petosoban stan",
 
   // 🏠 Kuće
@@ -19,19 +19,19 @@ export const CATEGORY_LABELS: Record<string, string> = {
   sobe: "Sobe",
 
   // 🧱 Ostalo
-  garaze_i_parking_mesta: "Garaze i parking mesta",
-  bastenska_kucica_zimovnik: "Bastenska kućica / zimovnik",
-  skladista_ostave: "Skladista / ostave",
+  garaze_i_parking_mesta: "Garaže i parking mesta",
+  bastenska_kucica_zimovnik: "Baštenska kućica / zimovnik",
+  skladista_ostave: "Skladišta / ostave",
   prostorije_za_hobi: "Prostorije za hobi",
 
   // 🏗 Zemljište
-  gradjevinska_zemljista: "Gradjevinska zemljišta",
+  gradjevinska_zemljista: "Građevinska zemljišta",
 
   // 🌾 Poljoprivredno
-  vocnjak: "Vočnjak",
+  vocnjak: "Voćnjak",
   livada_pasnjak: "Livada, pašnjak",
   obradiva_zemlja: "Obradiva zemlja",
-  sumsko_zemljiste: "Sumsko zemljište",
+  sumsko_zemljiste: "Šumsko zemljište",
 
   // 🌲 Vikendice
   pokretna_kuca_bungalov: "Pokretna kuca / bungalov",
@@ -49,7 +49,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   komercijalni_objekat_lokal: "Komercijalni objekat / lokal",
   magacin: "Magacin",
   ordinacija: "Ordinacija",
-
+  
   // 🍽 Ugostiteljstvo
   restoran: "Restoran",
   hotel_prenociste: "Hotel, prenoćište",

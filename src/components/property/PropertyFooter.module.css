@@ -1,0 +1,29 @@
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F6F5F2;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 12px
+}
+
+.status,
+.client {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #141414;
+}
+
+.status img,
+.client img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.status span,
+.client span {
+    font-size: 14px;
+}

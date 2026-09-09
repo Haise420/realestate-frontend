@@ -1,0 +1,92 @@
+.stepCount {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  background: #FFFDF7;
+  border-radius: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.stepWrapper {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+
+
+  box-sizing: border-box;
+  max-width: 1248px;
+}
+
+.step {
+  display: flex;
+
+  align-items: center;
+  gap: 10px;
+}
+
+.number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, sans-serif;
+  border: 1px solid #d8d8d8;
+  border-radius: 50%;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  background: #ffffff;
+  color: #777777;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8a8a8a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  margin-top: 19px;
+  min-width: 104px;
+  background: #dedede;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.active .number {
+  border-color: #111111;
+  background: #183D36;
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+}
+
+.active .label {
+  color: #111111;
+  font-weight: 600;
+}
+
+.completed .number {
+  border-color: #111111;
+  background: #183D36;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.completed .label {
+  color: #111111;
+}
+
+.lineCompleted {
+  background: #111111;
+}
+

@@ -6,10 +6,10 @@ export const FIELD_TYPES: any = {
   category: "select",
   apartment_type: "select",
 
-  price: "input",
+  price: "price",
   title: "input",
-  area: "input",
-  land_area_in_ares: "input",
+  area: "area",
+  land_area_in_ares: "land_area_in_ares",
 
   // 🔴 lokacija
   country: "select",
@@ -24,13 +24,13 @@ export const FIELD_TYPES: any = {
   property_condition: "select",
   water_availability: "select",
   electricity_availability: "select",
-
+  structure: "room-type",
   total_number_of_rooms: "input",
   bathroom_number: "input",
-
+  furnished: "select",
   floor: "input",
   floor_level: "input",
-
+  rooms: "input",
   heating_type: "select-multiple",
   terrain: "select",
   appartment_type: "select",
@@ -38,6 +38,7 @@ export const FIELD_TYPES: any = {
   additional_equipment: "select-multiple",
   technical_equipment: "select-multiple",
   additional_furnishing: "select-multiple",
+  orientation: "select",
 
   sewage_system: "select",
   hot_water: "select",

@@ -1,0 +1,25 @@
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    width: 100%;
+    font-family: "Inter", sans-serif;
+}
+
+
+
+.price span {
+    font-size: 24px;
+    font-weight: 600;
+    color: #183D36;
+
+}
+
+.price small {
+    font-size: 14px;
+    color: #777;
+
+}
+

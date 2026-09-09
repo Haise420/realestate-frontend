@@ -1,0 +1,22 @@
+.badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    background: #183D36;
+    color: white;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 6px;
+}
+
+.badge img {
+    width: 18px;
+    height: 18px;
+}

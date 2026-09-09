@@ -1,0 +1,32 @@
+.fieldGroup {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.fieldGroup {
+  padding: 10px 0px;
+}
+
+
+
+
+.columns1 {
+  grid-template-columns: 1fr;
+}
+
+.columns2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.columns3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.columns4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.columns5 {
+  grid-template-columns: repeat(5, 1fr);
+}

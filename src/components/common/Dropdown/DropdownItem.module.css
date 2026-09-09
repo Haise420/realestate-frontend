@@ -1,0 +1,22 @@
+.dropdown-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    padding: 12px 16px;
+
+    border: none;
+    background: transparent;
+
+    font: inherit;
+    color: #183D36;
+
+    cursor: pointer;
+
+    transition: background-color .2s ease;
+}
+
+.dropdown-item:hover {
+    background: #F4F0E5;
+}

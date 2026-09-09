@@ -1,111 +1,49 @@
-// src/components/PropertyCard.tsx
 import { Link } from "react-router-dom";
 
+import PropertyImageSlider from "./PropertyImageSlider";
+import CategoryBadge from "./CategoryBadge";
+import FavoriteButton from "./FavoriteButton";
+import PropertyPrice from "./PropertyPrice";
+import PropertySpecs from "./PropertySpecs";
+import PropertyFooter from "./PropertyFooter";
+import PropertyLocation from "./PropertyLocation";
+
+import styles from "./PropertyCard.module.css";
+
+import type { Property } from "../../types/property";
+
 type Props = {
-  property: any;
+    property: Property;
 };
 
-const getMainImage = (images: any[]) => {
-  if (!images || images.length === 0) return null;
-
-  const main = images.find((img) => img.is_main);
-  return main ? main.image : images[0].image;
-};
-
-
-
-export default function PropertyCard({ property }: Props) {
-  const image = getMainImage(property.images);
-    console.log("PROPERTY:", property);
-console.log("IMAGES:", property.images);
-console.log("SELECTED IMAGE:", image);
-  return (
-         <Link to={`/property/${property.id}`} style={{ textDecoration: "none", color: "inherit" }}>
-            <div
-              style={styles.card}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.02)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-              }}
+function PropertyCard({ property }: Props) {
+    return (
+        <div className={styles.card}>
+            <Link
+                to={`/property/${property.id}`}
+                className={styles.cardLink}
             >
-              {image ? (
-                <img
-                  src={`http://127.0.0.1:8000${image}`}
-                  alt="property"
-                  style={styles.image}
-                />
-              ) : (
-                <div style={styles.noImage}>No Image</div>
-              )}
+                <div className={styles.imageSection}>
+                    <PropertyImageSlider property={property} />
 
-              <div style={styles.content}>
-                <h3 style={styles.title}>{property.title}</h3>
+                    <CategoryBadge label={property.badge_label} />
+                </div>
 
-                <p style={styles.price}>{property.price} €</p>
+                <div className={styles.content}>
+                    <PropertyPrice property={property} />
+                    <PropertyLocation property={property} />
+                    <hr />
+                    <PropertySpecs property={property} />
+                    <PropertyFooter property={property} />
+                </div>
+            </Link>
 
-                <p style={styles.info}>📍 {property.city}</p>
-                <p style={styles.info}>🏠 {property.area} m²</p>
-
-                <p style={styles.type}>{property.type}</p>
-              </div>
-            </div>
-          </Link>
-  );
+            <FavoriteButton
+                propertyId={property.id}
+                initialFavorite={property.is_favorite}
+            />
+        </div>
+    );
 }
 
-const styles = {
-  card: {
-    border: "1px solid #ddd",
-    borderRadius: "10px",
-    overflow: "hidden",
-    background: "#fff",
-    boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-    cursor: "pointer",
-    transition: "transform 0.2s ease, box-shadow 0.2s ease",
-  },
-
-  image: {
-    width: "100%",
-    height: "160px",
-    objectFit: "cover" as const,
-  },
-
-  noImage: {
-    width: "100%",
-    height: "160px",
-    background: "#eee",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    color: "#888",
-    fontSize: "14px",
-  },
-
-  content: {
-    padding: "12px",
-  },
-
-  title: {
-    marginBottom: "8px",
-    textTransform: "capitalize" as const,
-  },
-
-  price: {
-    fontWeight: "bold",
-    fontSize: "18px",
-    marginBottom: "6px",
-  },
-
-  info: {
-    margin: "2px 0",
-    textTransform: "capitalize" as const,
-  },
-
-  type: {
-    fontSize: "12px",
-    color: "gray",
-    marginTop: "6px",
-  },
-};
+export default PropertyCard;

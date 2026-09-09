@@ -45,6 +45,9 @@ export const getMe = () => {
 
 // logout (frontend-only)
 export const logout = () => {
+  // frontend-only logout: clear tokens and navigate to home
   localStorage.removeItem("access");
   localStorage.removeItem("refresh");
+
+
 };

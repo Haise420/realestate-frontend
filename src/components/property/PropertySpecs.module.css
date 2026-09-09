@@ -1,0 +1,18 @@
+.specs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px
+}
+
+.specs span {
+    width: 100px;
+    text-align: center;
+    color: #69655E;
+}
+
+.divider {
+    width: 1px;
+    height: 20px;
+    background-color: #D7D1C3;
+}

@@ -1,0 +1,30 @@
+.stepGallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+
+  width: 100%;
+}
+
+.galleryColumn,
+.previewColumn {
+  min-width: 0;
+}
+
+.sectionHeader {
+  margin-bottom: 20px;
+}
+
+.sectionHeader h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #141414;
+}
+
+.sectionHeader p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6f6b65;
+}

@@ -1,0 +1,91 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: end;
+  padding: 18px 0px;
+  margin-left: auto;
+}
+
+.priceWrap{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    border: 1px solid #B9C3BB;
+    background: rgb(255 255 255);
+    
+    border-radius: 8px;
+}
+
+.priceValue {
+  font-size: 32px;
+  font-weight: 700;
+  border-bottom: 1px solid #97b89d;
+  width: 160px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  color: #41605B;
+  text-align: end;
+}
+
+.pricePerSquare {
+  font-size: 15px;
+  color: #41605B;
+  padding: 2px 8px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: end;
+  background: #B9C3BB;
+  border-radius: 0px 0px 8px 8px;
+}
+
+.details {
+  display: flex;
+  width: 100%;
+  background: rgb(255 255 255);
+  justify-content: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px;
+  width: 100%;   
+
+}
+
+.details > div:not(:last-child) {
+    border-right: 1px solid #e0e0e0;
+}
+
+.details span {
+  font-size: 16px;
+  color: #777;
+}
+
+.details strong {
+  font-size: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  max-width: 550px;
+}

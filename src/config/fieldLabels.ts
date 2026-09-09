@@ -12,13 +12,14 @@ export const FIELD_LABELS: Record<string, string> = {
   address: "Ulica i broj",
   located: "Pozicija",
   public_transport: "Gradski prevoz",
-
+  structure: "Sobnost",
   registered: "Uknjiženo",
   property_condition: "Stanje nekretnine",
-
+  orientation: "Orijentacija",
+  furnished: "Nameštenost",
   total_number_of_rooms: "Ukupan broj soba",
   bathroom_number: "Broj kupatila",
-
+  rooms: "Soba",
   client_type: "Tip klijenta",
   floor: "Sprat",
   floor_level: "Ukupan broj spratova",

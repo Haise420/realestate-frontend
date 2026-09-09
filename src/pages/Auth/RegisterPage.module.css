@@ -1,0 +1,115 @@
+.page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 700px;
+}
+
+.card h1 {
+    margin: 0;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    margin: 10px 0 30px;
+}
+
+.clientTypes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.clientType {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    text-align: left;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.clientType:hover {
+    border-color: #999;
+}
+
+.selected {
+    border-color: #41605B;
+}
+
+.clientTypeTitle {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.clientTypeDescription {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    color: #8C95AE;
+}
+
+.form button {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    
+}
+
+
+.submitButton {
+    background: #41605B;
+    color: #fff;
+    transition: 0.3s ease;
+}
+
+.filter-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.dropdown {
+    width: 100%;
+    box-sizing: border-box;
+    
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+

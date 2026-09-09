@@ -1,156 +1,335 @@
-// src/pages/RegisterPage.tsx
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { register, login } from "../../api/auth";
+import Navbar from "../../components/navigation/Navbar";
+import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
+import Dropdown from "../../components/common/Dropdown/Dropdown";
+import locationIcon from "../../assets/images/location-icon.png";
+import styles from "./RegisterPage.module.css";
+import api from "../../api/axios";
+
+type ClientType = "" | "fizicko_lice" | "agencija";
 
 export default function RegisterPage() {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-    first_name: "",
-    last_name: "",
-    cell_phone: "",
-    address: "",
-    city: "",
-    postal_code: "",
-    client_type: "",
-  });
+    const navigate = useNavigate();
 
-  const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+    const [clientType, setClientType] =
+        useState<ClientType>("");
 
-  const handleSubmit = async () => {
-    try {
-      // 1. Registracija
-      await register(form);
+    const [cityOptions, setCityOptions] = useState<
+        { value: string; label: string }[]
+    >([]);
 
-      // 2. Automatski login
-      const data = await login(form.email, form.password);
+    const [form, setForm] = useState({
+        // User
+        email: "",
+        password: "",
 
-      // 3. Sačuvaj tokene
-      localStorage.setItem("access", data.access);
-      localStorage.setItem("refresh", data.refresh);
+        // Client
+        first_name: "",
+        last_name: "",
+        cell_phone: "",
+        address: "",
+        city: "",
+        postal_code: "",
+        client_type: "",
 
-      // 4. Preusmeri korisnika
-      navigate("/");
+        // Agency
+        agency_title: "",
+        broker_registration_number: "",
+        business_phone: "",
+        agency_postal_code: "",
+    });
 
-    } catch (err: any) {
-      console.error("REGISTER ERROR:", err.response.data);
-    }
-  };
+    const handleClientTypeSelect = (
+        type: ClientType
+    ) => {
+        setClientType(type);
 
-  return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2>Register</h2>
+        setForm((prev) => ({
+            ...prev,
+            client_type: type,
+        }));
+    };
 
-        <input
-          name="email"
-          placeholder="Email"
-          style={styles.input}
-          onChange={handleChange}
-        />
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        setForm((prev) => ({
+            ...prev,
+            [e.target.name]: e.target.value,
+        }));
+    };
 
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          style={styles.input}
-          onChange={handleChange}
-        />
+    const handleSubmit = async () => {
+        try {
+            await register(form);
 
-        <input
-          name="first_name"
-          placeholder="First name"
-          style={styles.input}
-          onChange={handleChange}
-        />
+            const data = await login(
+                form.email,
+                form.password
+            );
 
-        <input
-          name="last_name"
-          placeholder="Last name"
-          style={styles.input}
-          onChange={handleChange}
-        />
+            localStorage.setItem(
+                "access",
+                data.access
+            );
 
-        <input
-          name="cell_phone"
-          placeholder="Cell phone"
-          style={styles.input}
-          onChange={handleChange}
-        />
+            localStorage.setItem(
+                "refresh",
+                data.refresh
+            );
 
-        <input
-          name="address"
-          placeholder="Address"
-          style={styles.input}
-          onChange={handleChange}
-        />
+            navigate("/");
+        } catch (err: any) {
+            console.error(
+                "REGISTER ERROR:",
+                err.response?.data
+            );
+        }
+    };
 
-        <input
-          name="city"
-          placeholder="City"
-          style={styles.input}
-          onChange={handleChange}
-        />
+    useEffect(() => {
+        const fetchCities = async () => {
+            try {
+                const response = await api.get("choices/");
 
-        <input
-          name="postal_code"
-          placeholder="Postal code"
-          style={styles.input}
-          onChange={handleChange}
-        />
+                const options = Object.entries(
+                    response.data.gradovi
+                ).map(([value, label]) => ({
+                    value,
+                    label: label as string,
+                }));
 
-        <input
-          name="client_type"
-          placeholder="Client type"
-          style={styles.input}
-          onChange={handleChange}
-        />
+                setCityOptions(options);
+            } catch (error) {
+                console.error(
+                    "GREŠKA PRI UČITAVANJU GRADOVA:",
+                    error
+                );
+            }
+        };
 
-        <button style={styles.button} onClick={handleSubmit}>
-          Register
-        </button>
-      </div>
-    </div>
-  );
+        fetchCities();
+    }, []);
+
+    return (
+        <>
+            <Navbar
+                introFinished={true}
+                config={marketplaceNavbar}
+            />
+
+            <main className={styles.page}>
+                <section className={styles.card}>
+                    <h1>Napravite nalog</h1>
+
+                    <p className={styles.subtitle}>
+                        Kako želite da koristite platformu?
+                    </p>
+
+                    <div className={styles.clientTypes}>
+                        <button
+                            type="button"
+                            className={`${styles.clientType} ${
+                                clientType === "fizicko_lice"
+                                    ? styles.selected
+                                    : ""
+                            }`}
+                            onClick={() =>
+                                handleClientTypeSelect(
+                                    "fizicko_lice"
+                                )
+                            }
+                        >
+                            <span
+                                className={
+                                    styles.clientTypeTitle
+                                }
+                            >
+                                Privatno lice
+                            </span>
+
+                            <span
+                                className={
+                                    styles.clientTypeDescription
+                                }
+                            >
+                                Objavljujem i pronalazim
+                                nekretnine kao privatno
+                                lice.
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            className={`${styles.clientType} ${
+                                clientType === "agencija"
+                                    ? styles.selected
+                                    : ""
+                            }`}
+                            onClick={() =>
+                                handleClientTypeSelect(
+                                    "agencija"
+                                )
+                            }
+                        >
+                            <span
+                                className={
+                                    styles.clientTypeTitle
+                                }
+                            >
+                                Agencija / Firma
+                            </span>
+
+                            <span
+                                className={
+                                    styles.clientTypeDescription
+                                }
+                            >
+                                Objavljujem nekretnine u ime
+                                agencije ili firme.
+                            </span>
+                        </button>
+                    </div>
+
+                    {clientType && (
+                        <div className={styles.form}>
+                            {/* User */}
+
+                            <input
+                                name="email"
+                                type="email"
+                                placeholder="Email"
+                                value={form.email}
+                                onChange={handleChange}
+                            />
+
+                            <input
+                                name="password"
+                                type="password"
+                                placeholder="Lozinka"
+                                value={form.password}
+                                onChange={handleChange}
+                            />
+
+                            {/* Client */}
+
+                            <input
+                                name="first_name"
+                                placeholder="Ime"
+                                value={form.first_name}
+                                onChange={handleChange}
+                            />
+
+                            <input
+                                name="last_name"
+                                placeholder="Prezime"
+                                value={form.last_name}
+                                onChange={handleChange}
+                            />
+
+                            <input
+                                name="cell_phone"
+                                placeholder="Broj telefona"
+                                value={form.cell_phone}
+                                onChange={handleChange}
+                            />
+
+                            <input
+                                name="address"
+                                placeholder="Adresa"
+                                value={form.address}
+                                onChange={handleChange}
+                            />
+
+                            <div className={styles["filter-location"]}>
+                                <Dropdown
+                                  className={styles.dropdown}
+                                  placeholder="Grad"
+                                  options={cityOptions}
+                                  icon={locationIcon}
+                                  searchable
+                                  value={form.city}
+                                  onChange={(value) =>
+                                      setForm((prev) => ({
+                                          ...prev,
+                                          city: value,
+                                      }))
+                                  }
+                              />
+                            </div>
+
+                            <input
+                                name="postal_code"
+                                placeholder="Poštanski broj"
+                                value={form.postal_code}
+                                onChange={handleChange}
+                            />
+
+                            {/* Agency */}
+
+                            {clientType === "agencija" && (
+                                <>
+                                    <input
+                                        name="agency_title"
+                                        placeholder="Naziv agencije / firme"
+                                        value={
+                                            form.agency_title
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                    <input
+                                        name="broker_registration_number"
+                                        type="number"
+                                        placeholder="Broj licence / registracije"
+                                        value={
+                                            form.broker_registration_number
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                    <input
+                                        name="business_phone"
+                                        placeholder="Telefon firme"
+                                        value={
+                                            form.business_phone
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                    <input
+                                        name="agency_postal_code"
+                                        placeholder="Poštanski broj firme"
+                                        value={
+                                            form.agency_postal_code
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+                                </>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={handleSubmit}
+                                className={styles.submitButton}
+                            >
+                                Registruj se
+                            </button>
+                        </div>
+                    )}
+                </section>
+            </main>
+        </>
+    );
 }
-
-const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#f5f5f5",
-  },
-
-  card: {
-    width: "350px",
-    padding: "20px",
-    borderRadius: "10px",
-    background: "#fff",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-    display: "flex",
-    flexDirection: "column" as const,
-    gap: "10px",
-  },
-
-  input: {
-    padding: "10px",
-    borderRadius: "6px",
-    border: "1px solid #ccc",
-  },
-
-  button: {
-    padding: "10px",
-    borderRadius: "6px",
-    border: "none",
-    background: "#28a745",
-    color: "#fff",
-    cursor: "pointer",
-  },
-};

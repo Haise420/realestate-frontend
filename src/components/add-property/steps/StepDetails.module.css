@@ -1,0 +1,35 @@
+.basicInfoWrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.propertyInfo {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFDF7;
+  padding: 2px 32px;
+  box-sizing: border-box;
+  border: 1px solid #D7D1C3;
+  border-radius: 8px;
+}
+
+.propertyInfo hr {
+  height: 20px;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid #D7D1C3;
+}
+
+.propertyInfo p {
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+.propertyInfo img {
+  width: 14px;
+  height: 14px;
+  margin-left: 10px;
+}
