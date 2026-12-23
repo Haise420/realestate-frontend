@@ -1,22 +1,27 @@
+
 import type { MegaMenuConfig } from "./megamenu.types";
+
+const DAILY_SEARCH =
+    "vrsta_oglasa=stan_na_dan";
 
 export const dailyMegaMenu: MegaMenuConfig = {
     theme: "light",
+
     columns: [
         {
             title: "Gde ideš",
             items: [
                 {
-                    label: "Vikendice i brvnare",
-                    href: "/search?category=apartments",
+                    label: "Brvnare",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=brvnara`,
                 },
                 {
-                    label: "Stan na dan",
-                    href: "/search?category=houses",
+                    label: "Vikendice",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=vikendica_kuca_za_odmor`,
                 },
                 {
-                    label: "Apartmani",
-                    href: "/search?category=land",
+                    label: "Bungalovi",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=pokretna_kuca_bungalov`,
                 },
             ],
         },
@@ -24,16 +29,16 @@ export const dailyMegaMenu: MegaMenuConfig = {
             title: "Tip smeštaja",
             items: [
                 {
-                    label: "Ceo objekat",
-                    href: "/search?listing=sale&new=true",
+                    label: "Apartmani u hotelu",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=apartmani_u_hotelu`,
                 },
                 {
-                    label: "Privatna soba",
-                    href: "/search?listing=sale",
+                    label: "Apartmani u kući",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=apartmani_u_kuci`,
                 },
                 {
-                    label: "Deljeni prostor",
-                    href: "/search?listing=sale&luxury=true",
+                    label: "Apartmani u stambenoj zgradi",
+                    href: `/pretraga?${DAILY_SEARCH}&kategorija=apartmani_u_stambenoj_zgradi`,
                 },
             ],
         },
@@ -42,19 +47,19 @@ export const dailyMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "Porodično",
-                    href: "/search?purpose=family",
+                    href: `/pretraga?${DAILY_SEARCH}&brza-pretraga=porodicno`,
                 },
                 {
                     label: "Romantično",
-                    href: "/search?purpose=investment",
+                    href: `/pretraga?${DAILY_SEARCH}&brza-pretraga=romanticno`,
                 },
                 {
                     label: "Poslovno putovanje",
-                    href: "/search?category=commercial",
+                    href: `/pretraga?${DAILY_SEARCH}&brza-pretraga=poslovno-putovanje`,
                 },
                 {
                     label: "Grupno",
-                    href: "/search?category=commercial",
+                    href: `/pretraga?${DAILY_SEARCH}&brza-pretraga=grupno`,
                 },
             ],
         },
@@ -63,19 +68,19 @@ export const dailyMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "Beograd",
-                    href: "/search?city=Beograd",
+                    href: `/pretraga?${DAILY_SEARCH}&grad=beograd`,
                 },
                 {
                     label: "Novi Sad",
-                    href: "/search?city=Novi%20Sad",
+                    href: `/pretraga?${DAILY_SEARCH}&grad=novi-sad`,
                 },
                 {
                     label: "Zlatibor",
-                    href: "/search?city=Zlatibor",
+                    href: `/pretraga?${DAILY_SEARCH}&grad=zlatibor`,
                 },
                 {
                     label: "Kopaonik",
-                    href: "/search?city=Kopaonik",
+                    href: `/pretraga?${DAILY_SEARCH}&grad=kopaonik`,
                 },
             ],
         },
@@ -86,13 +91,13 @@ export const dailyMegaMenu: MegaMenuConfig = {
         highlightedText: "Nađi Gajbu.",
 
         action: {
-            label: "Vidi sve nekretnine →",
-            href: "/search?listing=sale",
+            label: "Vidi sve smeštaje →",
+            href: `/pretraga?${DAILY_SEARCH}`,
         },
 
         button: {
             label: "Postavi oglas",
-            href: "/add-property",
+            href: "/dodaj-nekretninu",
         },
     },
 };

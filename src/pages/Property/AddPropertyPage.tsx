@@ -1,4 +1,5 @@
 import { AddPropertyWizard } from "../../components/add-property";
+
 import Navbar from "../../components/navigation/Navbar";
 import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
 

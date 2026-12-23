@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
+import FeaturedAgencies from "../../components/home/FeaturedAgencies";
 import IntroHero from "../../components/home/IntroHero";
 import Navbar from "../../components/navigation/Navbar";
 import Hero from "../../components/home/Hero";
@@ -53,15 +53,21 @@ export default function DashboardPage() {
 
             {!introFinished && (
                 <IntroHero onFinish={handleIntroFinish} />
+                
             )}
 
             {introFinished && (
                 showHeroSearch ? (
                     <HeroSearch />
                 ) : (
-                    <Hero onSearch={handleSearch} />
+                    <>
+                        <Hero onSearch={handleSearch} />
+                        
+                    </>
                 )
             )}
+
+            <FeaturedAgencies />
         </>
     );
 }

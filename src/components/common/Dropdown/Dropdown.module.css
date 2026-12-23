@@ -1,12 +1,13 @@
 .dropdown {
     position: relative;
     width: 230px;
+    z-index: 12;
 }
 
 .dropdown-trigger {
     width: 100%;
     height: 42px;
-
+    text-transform: capitalize;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -28,19 +29,57 @@
 
 }
 
+.triggerWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.triggerWrapper .dropdown-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 12px;
+}
+
+.clearButton {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    z-index: 2;
+}
+
+.clearButton:hover {
+    color: #222;
+}
+
+
+
 .dropdown-menu {
     position: absolute;
-
-    top: calc(100% + 6px);
+    top: calc(100% + 5px);
     left: 0;
-
     width: 100%;
-    max-height: 280px;
-    overflow-y: auto;
-    background: #fff;
-    border-radius: 12px;
+    box-sizing: border-box;
 
-    z-index: 1000;
+    background: #fff;
+    border: 1px solid #dce2de;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 20px rgba(35, 54, 47, 0.12);
+
+    max-height: 320px;
+    overflow-y: auto;
+
+    z-index: 100;
 }
 
 
@@ -110,4 +149,28 @@
     height: 12px;
 
     flex-shrink: 0;
+}
+
+
+
+/* Agency page variant */
+.dropdown:global(.agencyDropdown) {
+    width: 100%;
+}
+
+.dropdown:global(.agencyDropdown) .dropdown-trigger {
+    height: 44px;
+    border: 1px solid #d8ddda;
+    border-radius: 8px;
+}
+
+.dropdown:global(.agencyDropdown) .dropdown-search input {
+    border: 1px solid #d8ddda;
+    background: #fff;
+    font-size: 13px;
+}
+
+.dropdown:global(.agencyDropdown) .dropdown-search input:focus {
+    border-color: #31594f;
+    box-shadow: 0 0 0 2px rgba(49, 89, 79, 0.1);
 }

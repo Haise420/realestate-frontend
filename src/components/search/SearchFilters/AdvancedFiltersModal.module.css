@@ -1,0 +1,374 @@
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 30, 27, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 900px);
+    max-height: min(90vh, 900px);
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+    color: #26332f;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid #e5e9e6;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #26332f;
+}
+
+.header p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #7a8580;
+}
+
+.closeButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #e5e9e6;
+    border-radius: 50%;
+    background: #fff;
+    color: #41605b;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.closeButton:hover {
+    background: #f4f0e5;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 32px 32px;
+    scrollbar-width: thin;
+    scrollbar-color: #b9c3bb transparent;
+}
+
+.filterSection {
+    padding: 24px 0;
+    border-bottom: 1px solid #e5e9e6;
+}
+
+.filterSection h3 {
+    margin: 0 0 20px;
+    color: #41605b;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: #53615b;
+    font-size: 13px;
+    z-index: 1;
+}
+
+.field > span {
+    position: absolute;
+    top: -7px;
+    left: 10px;
+    z-index: 2;
+    padding: 0 5px;
+    background: #fff;
+    color: #7a8580;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    pointer-events: none;
+}
+/* CITY DROPDOWN */
+
+/* GRAD - DROPDOWN */
+
+.field:has(.cityDropdown) {
+    height: 46px;
+    border: 1px solid #dce2de;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field:has(.cityDropdown):focus-within {
+    border-color: #41605b;
+    box-shadow: 0 0 0 3px rgba(65, 96, 91, 0.12);
+}
+
+.cityDropdown {
+    width: 100%;
+    min-width: 0;
+}
+
+
+
+.field > span {
+    top: -7px;
+    left: 10px;
+    z-index: 25;
+    padding: 0 5px;
+    background: #fff;
+}
+
+
+.field input,
+.field select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dce2de;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #26332f;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #41605b;
+    box-shadow: 0 0 0 3px rgba(65, 96, 91, 0.12);
+}
+.checkboxGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+}
+
+.checkboxOption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: #53615b;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.checkboxOption input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.customCheckbox {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border: 1px solid #c9d1cc;
+    border-radius: 5px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.checkboxOption input:checked + .customCheckbox {
+    border-color: #41605b;
+    background: #41605b;
+}
+
+.checkboxOption input:checked + .customCheckbox::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.checkboxOption input:focus-visible + .customCheckbox {
+    outline: 3px solid rgba(65, 96, 91, 0.2);
+    outline-offset: 2px;
+}
+
+.checkboxOption:has(input:checked) {
+    color: #26332f;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 32px;
+    border-top: 1px solid #e5e9e6;
+    background: #fff;
+}
+
+.resetButton,
+.applyButton {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.resetButton {
+    border: 1px solid #dce2de;
+    background: #fff;
+    color: #53615b;
+}
+
+.resetButton:hover {
+    background: #f4f0e5;
+}
+
+.applyButton {
+    border: 1px solid #41605b;
+    background: #41605b;
+    color: #fff;
+}
+
+.applyButton:hover {
+    background: #344e49;
+}
+
+.applyButton:active,
+.resetButton:active {
+    transform: scale(0.98);
+}
+
+.categoryField {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.categoryLabel {
+    position: absolute;
+    top: -7px;
+    left: 12px;
+    z-index: 3;
+    padding: 0 5px;
+    background: #fff;
+    color: #7a8580;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.categoryControl {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    border: 1px solid #dce2de;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categoryControl:focus-within {
+    border-color: #41605b;
+    box-shadow: 0 0 0 3px rgba(65, 96, 91, 0.12);
+}
+
+
+
+
+
+/* Da dropdown lista bude iznad ostalih filtera */
+.field:focus-within {
+    z-index: 20;
+}
+
+@media (max-width: 700px) {
+    .overlay {
+        align-items: stretch;
+        padding: 0;
+    }
+
+    .modal {
+        width: 100%;
+        max-height: 100dvh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .header {
+        padding: 22px 20px;
+    }
+
+    .content {
+        padding: 0 20px 24px;
+    }
+
+    .checkboxGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+    }
+
+    .footer {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .fieldGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkboxGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .resetButton,
+    .applyButton {
+        width: 100%;
+    }
+}

@@ -100,3 +100,94 @@
   border: 0;
   border-top: 1px solid #D7D1C3;
 }
+
+.mobileWizardButton {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pageWrapper {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 18px 16px 24px;
+  }
+
+    .desktopWizardButton {
+    display: none !important;
+  }
+
+  .mobileWizardButton {
+    display: inline-flex;
+    width: 100%;
+  }
+
+  .actionsRight {
+    width: 100%;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .divider {
+    margin-top: 26px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 18px;
+    gap: 10px;
+  }
+
+  .actionsRight {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .backButton,
+  .draftButton,
+  .nextButton {
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  .backButton {
+    flex-shrink: 0;
+  }
+
+  .nextButton {
+    width: 100%;
+  }
+
+  .draftButton {
+    white-space: nowrap;
+  }
+
+  .nextButton span,
+  .draftButton span {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pageWrapper {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .backButton,
+  .draftButton,
+  .nextButton {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

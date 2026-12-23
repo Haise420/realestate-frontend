@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { getProperty } from "../../api/property";
+import { getProperty, getChoices } from "../../api/property";
 
 import Navbar from "../../components/navigation/Navbar";
 import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
@@ -9,33 +9,54 @@ import type { Property } from "../../types/property";
 import PropertyBreadcrumbs from "../../components/view-property/PropertyBreadcrumbs";
 import PropertyGallery from "../../components/view-property/PropertyGallery";
 import PropertySummary from "../../components/view-property/PropertySummary";
-import PropertyActions from "../../components/view-property/PropertyActions";
+
 import PropertyDetails from "../../components/view-property/PropertyDetails";
 import PropertyDescription from "../../components/view-property/PropertyDescription";
 import PropertyContactCard from "../../components/view-property/PropertyContactCard";
-
+import { useNavigate } from "react-router-dom";
+import { createConversation } from "../../api/messages";
 import styles from "./PropertyPage.module.css";
-
+import { useAuth } from "../../context/AuthContext";
 
 export default function PropertyPage() {
   const { id } = useParams();
-
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [property, setProperty] = useState<Property | null>(null);
-  const [setChoices] = useState<any>(null);
+  const [choices, setChoices] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleSendMessage = async () => {
+      if (!property) return;
+      console.log("PROPERTY CLIENT ID:", property.client.id);
+      console.log("AUTH USER:", user);
+      console.log("AUTH USER ID:", user?.id);
+      try {
+          const conversation = await createConversation(property.client.id);
+
+          navigate("/poruke", {
+              state: {
+                  conversationId: conversation.id,
+              },
+          });
+      } catch (error) {
+          console.error("Greška pri otvaranju razgovora:", error);
+      }
+  };
 
   useEffect(() => {
     if (!id) return;
 
     Promise.all([
       getProperty(id),
-      fetch("http://127.0.0.1:8000/api/choices/").then((res) =>
-        res.json()
-      ),
+      getChoices(),
     ])
       .then(([propertyResponse, choicesResponse]) => {
         setProperty(propertyResponse.data);
-        setChoices(choicesResponse);
+        setChoices(choicesResponse.data);
+      })
+      .catch((error) => {
+        console.error("Greška pri učitavanju oglasa:", error);
       })
       .finally(() => {
         setLoading(false);
@@ -50,55 +71,50 @@ export default function PropertyPage() {
     return <p>Nema oglasa</p>;
   }
 
-  return (
+ 
+return (
     <>
-      <Navbar
-        introFinished={true}
-        config={marketplaceNavbar}
-      />
+        <Navbar
+            introFinished={true}
+            config={marketplaceNavbar}
+        />
 
-      <main className={styles.page}>
-        <div className={styles.pageWrapper}>
+        <main className={styles.page}>
+            <div className={styles.pageWrapper}>
 
-          {/* LEFT SIDE */}
-          <div className={styles.leftColumn}>
+                <PropertyBreadcrumbs property={property} />
 
-            <PropertyBreadcrumbs
-              property={property}
-            />
+                {/* GALLERY */}
+                <PropertyGallery property={property} />
 
-            <PropertyGallery
-              property={property}
-            />
+                {/* SUMMARY + CONTACT + DESCRIPTION */}
+                <div className={styles.contentSection}>
 
-            <PropertySummary
-              property={property}
-            />
+                    <div className={styles.mainColumn}>
+                        <PropertySummary property={property} />
 
-            <PropertyActions
-              property={property}
-            />
+                        <PropertyDescription property={property} />
+                    </div>
 
-            <PropertyDetails
-              property={property}
-             
-            />
+                    <aside className={styles.rightColumn}>
+                        <PropertyContactCard
+                            property={property}
+                            onSendMessage={handleSendMessage}
+                        />
+                    </aside>
 
-            <PropertyDescription
-              property={property}
-            />
+                </div>
 
-          </div>
+                {/* PROPERTY DETAILS */}
+                <PropertyDetails
+                    property={property}
+                    choices={choices}
+                />
 
-          {/* RIGHT SIDE */}
-          <aside className={styles.rightColumn}>
-            <PropertyContactCard
-              property={property}
-            />
-          </aside>
-
-        </div>
-      </main>
+            </div>
+        </main>
     </>
-  );
+);
+
+
 }

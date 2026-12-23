@@ -1,14 +1,10 @@
-import { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Thumbs } from "swiper/modules";
-import type { Swiper as SwiperType } from "swiper";
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/thumbs";
+import { useState } from "react";
+import { X, Images, CaretLeft, CaretRight } from "@phosphor-icons/react";
+
+
 
 import type { Property } from "../../types/property";
-
 import styles from "./PropertyGallery.module.css";
 
 type PropertyGalleryProps = {
@@ -18,120 +14,174 @@ type PropertyGalleryProps = {
 export default function PropertyGallery({
   property,
 }: PropertyGalleryProps) {
-  const images = property.images;
-
-  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(
-    null
-  );
+  const images = property.images || [];
 
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const initialSlide = Math.max(
+  if (!images.length) return null;
+
+  const mainImageIndex = Math.max(
     images.findIndex((image) => image.is_main),
     0
   );
 
-  if (!images.length) {
-    return null;
-  }
+  const sortedImages = [
+    ...images.slice(mainImageIndex),
+    ...images.slice(0, mainImageIndex),
+  ];
+
+  const visibleImages = sortedImages.slice(0, 5);
+  const remainingImages = images.length - visibleImages.length;
+
+  const openFullscreen = (index: number) => {
+    setActiveIndex(index);
+    setIsFullscreen(true);
+  };
 
   return (
     <>
-      <div className={styles.gallery}>
-        {/* Main slider */}
+      <section className={styles.gallery}>
         <div
-          className={styles.mainSlider}
-          
-        >
-          <Swiper
-            modules={[Navigation, Thumbs]}
-            navigation
-            thumbs={{
-              swiper: thumbsSwiper && !thumbsSwiper.destroyed
-                ? thumbsSwiper
-                : null,
-            }}
-            initialSlide={initialSlide}
-            slidesPerView={1}
+            className={`${styles.mosaic} ${
+              images.length === 1
+                ? styles.oneImage
+                : images.length === 2
+                  ? styles.twoImages
+                  : images.length === 3
+                    ? styles.threeImages
+                    : images.length === 4
+                      ? styles.fourImages
+                      : styles.fiveImages
+            }`}
           >
-            {images.map((image, index) => (
-              <SwiperSlide key={`${image.image}-${index}`}>
-                <img
-                  src={image.image}
-                  alt={`${property.title} - slika ${index + 1}`}
-                  className={styles.image}
-                  onClick={() => setIsFullscreen(true)}
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-
-        {/* Thumbnail slider */}
-        {images.length > 1 && (
-          <div className={styles.thumbnails}>
-            <Swiper
-              modules={[Navigation, Thumbs]}
-              navigation
-              onSwiper={setThumbsSwiper}
-              slidesPerView={4}
-              spaceBetween={10}
-              watchSlidesProgress
+          {visibleImages.map((image, index) => (
+            <button
+              type="button"
+              key={image.id}
+              className={`${styles.imageButton} ${
+                index === 0 ? styles.mainImage : styles.secondaryImage
+              }`}
+              onClick={() => openFullscreen(index)}
             >
-              {images.map((image, index) => (
-                <SwiperSlide key={`${image.image}-thumb-${index}`}>
-                  <img
-                    src={image.image}
-                    alt={`${property.title} - thumbnail ${index + 1}`}
-                    className={styles.thumbnail}
-                  />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-        )}
-      </div>
+              <img
+                src={image.medium || image.image}
+                alt={`${property.title} - fotografija ${index + 1}`}
+                className={styles.image}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+
+              {index === 4 && remainingImages > 0 && (
+                <span className={styles.moreOverlay}>
+                  <Images size={18} weight="regular" />
+                  Prikaži svih {images.length} fotografija
+                </span>
+              )}
+            </button>
+          ))}
+
+
+        </div>
+      </section>
 
       {isFullscreen && (
-        <div
-          className={styles.fullscreen}
+  <div
+    className={styles.fullscreen}
+    onClick={() => setIsFullscreen(false)}
+  >
+    <div
+      className={styles.fullscreenPanel}
+      onClick={(event) => event.stopPropagation()}
+    >
+      {/* HEADER */}
+      <div className={styles.fullscreenHeader}>
+        <div className={styles.fullscreenPropertyInfo}>
+          <h2>{property.title}</h2>
+          <span>Galerija nekretnine</span>
+        </div>
+
+        <button
+          type="button"
+          className={styles.closeButton}
           onClick={() => setIsFullscreen(false)}
+          aria-label="Zatvori galeriju"
         >
+          <X size={20} weight="bold" />
+        </button>
+      </div>
+
+      {/* MAIN IMAGE */}
+      <div className={styles.fullscreenMain}>
+        <button
+          type="button"
+          className={`${styles.galleryArrow} ${styles.previousArrow}`}
+          onClick={() =>
+            setActiveIndex((current) =>
+              current === 0 ? sortedImages.length - 1 : current - 1
+            )
+          }
+          aria-label="Prethodna fotografija"
+        >
+          <CaretLeft size={20} weight="bold" />
+        </button>
+
+        <div className={styles.fullscreenImageWrapper}>
+          <img
+            src={
+              sortedImages[activeIndex].large ||
+              sortedImages[activeIndex].image
+            }
+            alt={`${property.title} - fotografija ${activeIndex + 1}`}
+            className={styles.fullscreenImage}
+          />
+        </div>
+
+        <button
+          type="button"
+          className={`${styles.galleryArrow} ${styles.nextArrow}`}
+          onClick={() =>
+            setActiveIndex((current) =>
+              current === sortedImages.length - 1 ? 0 : current + 1
+            )
+          }
+          aria-label="Sledeća fotografija"
+        >
+          <CaretRight size={20} weight="bold" />
+        </button>
+      </div>
+
+      {/* COUNTER */}
+      <div className={styles.fullscreenCounter}>
+        <span>Fotografija</span>
+        <span>·</span>
+        <span>
+          {activeIndex + 1} / {sortedImages.length}
+        </span>
+      </div>
+
+      {/* THUMBNAILS */}
+      <div className={styles.fullscreenThumbnails}>
+        {sortedImages.map((image, index) => (
           <button
             type="button"
-            className={styles.closeButton}
-            onClick={(event) => {
-              event.stopPropagation();
-              setIsFullscreen(false);
-            }}
+            key={`thumbnail-${image.id}`}
+            className={`${styles.thumbnail} ${
+              activeIndex === index ? styles.activeThumbnail : ""
+            }`}
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Prikaži fotografiju ${index + 1}`}
           >
-            ×
+            <img
+              src={image.medium || image.image}
+              alt=""
+            />
           </button>
-
-          <div
-            className={styles.fullscreenContent}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Swiper
-              modules={[Navigation]}
-              navigation
-              initialSlide={initialSlide}
-              slidesPerView={1}
-              className={styles.fullscreenSwiper}
-            >
-              {images.map((image, index) => (
-                <SwiperSlide key={`fullscreen-${image.image}-${index}`}>
-                  <img
-                    src={image.image}
-                    alt={`${property.title} - slika ${index + 1}`}
-                    className={styles.fullscreenImage}
-                  />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-        </div>
-      )}
+        ))}
+      </div>
+    </div>
+  </div>
+)}
     </>
   );
 }

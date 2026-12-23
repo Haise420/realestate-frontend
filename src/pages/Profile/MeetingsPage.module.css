@@ -1,0 +1,648 @@
+.meetingsPage {
+    width: 100%;
+    min-width: 0;
+    color: #263b36;
+}
+
+.pageHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #71817b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pageTitle {
+    margin: 0;
+    color: #263b36;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.pageDescription {
+    margin: 10px 0 0;
+    color: #75817c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.primaryButton,
+.secondaryButton,
+.todayButton,
+.monthButton,
+.cancelButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        border-color 160ms ease;
+}
+
+.primaryButton {
+    min-height: 44px;
+    padding: 0 18px;
+    background: #41605b;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.primaryButton:hover {
+    background: #304d48;
+}
+
+.primaryButton span {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.calendarCard,
+.meetingsCard {
+    border: 1px solid #e5e9e5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgb(38 59 54 / 3%);
+}
+
+.calendarCard {
+    padding: 18px;
+}
+
+.calendarHeader,
+.meetingsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.calendarHeader {
+    margin-bottom: 14px;
+}
+
+.calendarTitle,
+.sectionTitle {
+    margin: 0;
+    color: #263b36;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-transform: capitalize;
+}
+
+.calendarSubtitle,
+.sectionSubtitle {
+    margin: 7px 0 0;
+    color: #7a8781;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.calendarControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.todayButton {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e0e6e1;
+    background: #fff;
+    color: #41605b;
+}
+
+.todayButton:hover,
+.secondaryButton:hover {
+    background: #f1f5f1;
+}
+
+.monthButton {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e0e6e1;
+    background: #fff;
+    color: #41605b;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.monthButton:hover {
+    border-color: #b9c3bb;
+    background: #f6f8f6;
+}
+
+.calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-top: 1px solid #edf0ed;
+    border-left: 1px solid #edf0ed;
+}
+
+.weekday {
+    padding: 9px 6px;
+    border-right: 1px solid #edf0ed;
+    border-bottom: 1px solid #edf0ed;
+    background: #fafbf9;
+    color: #7a8781;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.dayCell,
+.emptyDay {
+    min-width: 0;
+    min-height: 58px;
+    border: 0;
+    border-right: 1px solid #edf0ed;
+    border-bottom: 1px solid #edf0ed;
+    background: #fff;
+}
+
+.dayCell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 7px 9px;
+    color: #344740;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 140ms ease;
+}
+
+.dayCell:hover {
+    background: #f7f9f7;
+}
+
+.dayNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.today .dayNumber {
+    background: #e8efeb;
+    color: #41605b;
+}
+
+.selectedDay {
+    background: #f1f5f2;
+    box-shadow: inset 0 0 0 1px #b9c9c0;
+}
+
+.selectedDay .dayNumber {
+    background: #41605b;
+    color: #fff;
+}
+
+.dayMeetings {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #5c7169;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.meetingDot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #78968a;
+}
+
+.meetingsCard {
+    margin-top: 16px;
+    padding: 20px;
+}
+
+.meetingsHeader {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.sectionTitle {
+    font-size: 18px;
+}
+
+.secondaryButton {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #dce5de;
+    background: #fff;
+    color: #41605b;
+    white-space: nowrap;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 16px 36px;
+    text-align: center;
+}
+
+.emptyIcon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 18px;
+    background: #f1f5f2;
+    color: #789187;
+}
+
+.emptyIcon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.emptyState h3 {
+    margin: 0;
+    color: #344740;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.emptyState p {
+    margin: 8px 0 0;
+    color: #84908a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.meetingList {
+    display: flex;
+    flex-direction: column;
+}
+
+.meetingItem {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.meetingItem:last-child {
+    border-bottom: 0;
+}
+
+.meetingTime {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #41605b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.meetingTimeLine {
+    width: 1px;
+    flex: 1;
+    min-height: 28px;
+    background: #dce5de;
+}
+
+.meetingDetails {
+    min-width: 0;
+}
+
+.meetingDetails h3 {
+    margin: 0;
+    color: #344740;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.meetingName,
+.meetingContact,
+.meetingNotes {
+    margin: 7px 0 0;
+    color: #71817a;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.meetingNotes {
+    margin-top: 10px;
+    color: #5d6d66;
+}
+
+.meetingActions {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.meetingActions button {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #41605b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.meetingActions button:hover {
+    text-decoration: underline;
+}
+
+.meetingActions .deleteButton {
+    color: #a65d55;
+}
+
+.modalOverlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(25 38 34 / 45%);
+}
+
+.modal {
+    width: min(100%, 520px);
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #e5e9e5;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 18%);
+}
+
+.modalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.modalHeader h2 {
+    margin: 0;
+    color: #263b36;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.modalHeader p {
+    margin: 8px 0 0;
+    color: #7a8781;
+    font-size: 13px;
+}
+
+.closeButton {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: #f3f6f3;
+    color: #52655c;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.closeButton:hover {
+    background: #e8efeb;
+}
+
+.meetingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.formField {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formField > span {
+    color: #52635b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formField input,
+.formField textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #dfe5df;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #263b36;
+    font: inherit;
+    font-size: 14px;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.formField input {
+    min-height: 44px;
+}
+
+.formField textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.formField input:focus,
+.formField textarea:focus {
+    border-color: #78968a;
+    box-shadow: 0 0 0 3px rgb(120 150 138 / 14%);
+}
+
+.formField input::placeholder,
+.formField textarea::placeholder {
+    color: #a0aaa4;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.cancelButton {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #dfe5df;
+    background: #fff;
+    color: #5d6d66;
+}
+
+.cancelButton:hover {
+    background: #f7f9f7;
+}
+
+@media (max-width: 900px) {
+    .dayCell,
+    .emptyDay {
+        min-height: 50px;
+    }
+
+    .dayCell {
+        padding: 5px;
+    }
+
+    .dayMeetings {
+        font-size: 9px;
+    }
+
+    .meetingItem {
+        grid-template-columns: 58px minmax(0, 1fr);
+    }
+
+    .meetingActions {
+        grid-column: 2;
+        margin-top: 2px;
+    }
+}
+
+@media (max-width: 640px) {
+    .pageHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pageHeader .primaryButton {
+        align-self: flex-start;
+    }
+
+    .calendarCard,
+    .meetingsCard {
+        padding: 12px;
+        border-radius: 13px;
+    }
+
+    .calendarHeader,
+    .meetingsHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calendarControls {
+        align-self: flex-end;
+    }
+
+    .dayCell,
+    .emptyDay {
+        min-height: 44px;
+    }
+
+    .dayCell {
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .dayNumber {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    .dayMeetings {
+        gap: 4px;
+        font-size: 9px;
+    }
+
+    .meetingDot {
+        width: 5px;
+        height: 5px;
+        flex-basis: 5px;
+    }
+
+    .weekday {
+        padding: 10px 3px;
+        font-size: 10px;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .modal {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .calendarCard,
+    .meetingsCard {
+        padding: 10px;
+    }
+
+    .dayCell,
+    .emptyDay {
+        min-height: 40px;
+    }
+
+    .dayMeetings {
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .meetingItem {
+        gap: 12px;
+    }
+
+    .meetingActions {
+        flex-wrap: wrap;
+    }
+}

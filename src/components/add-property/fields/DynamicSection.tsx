@@ -15,6 +15,7 @@ type DynamicSectionProps = {
       columns: number;
     }[];
   };
+  categoryGroup?: string | null;
   form: PropertyFormData;
   choices: any;
   updateField: <K extends keyof PropertyFormData>(
@@ -32,6 +33,7 @@ const DynamicSection = ({
   choices,
   updateField,
   fieldClassNames,
+  categoryGroup,
 }: DynamicSectionProps) => {
   return (
     <section>
@@ -64,6 +66,7 @@ const DynamicSection = ({
                   field={field}
                   value={form[field]}
                   choices={choices}
+                  category={categoryGroup || form.category}
                   onChange={(value) => {
                     updateField(field, value);
 
@@ -100,6 +103,7 @@ const DynamicSection = ({
                   field={field}
                   value={form[field]}
                   choices={choices}
+                  category={categoryGroup || form.category}
                   onChange={(value) =>
                     updateField(field, value)
                   }

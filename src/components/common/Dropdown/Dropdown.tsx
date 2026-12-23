@@ -63,19 +63,37 @@ function Dropdown({ placeholder, options, icon, searchable, onChange, value, cla
             ref={dropdownRef}
             className={`${styles.dropdown} ${className ?? ""}`}
         >
-            <button
-                className={styles["dropdown-trigger"]}
-                onClick={() => setIsOpen(!isOpen)}
-            >
-                <div className={styles["dropdown-content"]}>
-                    {icon && <img src={icon} alt="Dropdown Icon" />}
-                    <span>
-                        {selectedOption ? selectedOption.label : placeholder}
-                    </span>
-                    
-                </div>
-                <ChevronDown />
-            </button>
+<div className={styles.triggerWrapper}>
+    <button
+        type="button"
+        className={styles["dropdown-trigger"]}
+        onClick={() => setIsOpen(!isOpen)}
+    >
+        <div className={styles["dropdown-content"]}>
+            {icon && <img src={icon} alt="Dropdown Icon" />}
+
+            <span>
+                {selectedOption ? selectedOption.label : placeholder}
+            </span>
+        </div>
+
+        <ChevronDown />
+    </button>
+
+    {selectedOption && (
+        <button
+            type="button"
+            className={styles.clearButton}
+            aria-label="Poništi izbor"
+            onClick={() => {
+                onChange("");
+                setSearch("");
+            }}
+        >
+            ×
+        </button>
+    )}
+</div>
 
             {isOpen && (
                 <div className={styles["dropdown-menu"]}>

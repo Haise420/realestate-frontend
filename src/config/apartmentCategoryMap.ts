@@ -31,3 +31,57 @@ export const APARTMENT_TYPE_TO_CATEGORY: Record<string, string> = {
 
   "petosoban+": "petosoban+_stan",
 };
+
+
+export const APARTMENT_STRUCTURE_CONFIG: Record<
+  string,
+  {
+    options: string[];
+    defaultValue: string;
+  }
+> = {
+  garsonjera: {
+    options: ["garsonjera", "jednosoban stan", "jednoiposoban stan"],
+    defaultValue: "garsonjera",
+  },
+
+  jednosoban_stan: {
+    options: ["garsonjera", "jednosoban stan", "jednoiposoban stan"],
+    defaultValue: "jednosoban stan",
+  },
+
+  jednoiposoban_stan: {
+    options: ["garsonjera", "jednosoban stan", "jednoiposoban stan"],
+    defaultValue: "jednoiposoban stan",
+  },
+
+  dvosoban_stan: {
+    options: ["jednoiposoban stan", "dvosoban stan", "dvoiposoban stan"],
+    defaultValue: "dvosoban stan",
+  },
+
+  dvoiposoban_stan: {
+    options: ["jednoiposoban stan", "dvosoban stan", "dvoiposoban stan"],
+    defaultValue: "dvoiposoban stan",
+  },
+
+  trosoban_stan: {
+    options: ["dvoiposoban stan", "trosoban stan", "troiposoban stan"],
+    defaultValue: "trosoban stan",
+  },
+
+  troiposoban_stan: {
+    options: ["dvoiposoban stan", "trosoban stan", "troiposoban stan"],
+    defaultValue: "troiposoban stan",
+  },
+
+  cetvorosoban_stan: {
+    options: ["troiposoban stan", "cetvrosoban stan", "petosoban+ stan"],
+    defaultValue: "cetvrosoban stan",
+  },
+
+  "petosoban_stan": {
+    options: ["troiposoban stan", "cetvrosoban stan", "petosoban+ stan"],
+    defaultValue: "petosoban+ stan",
+  },
+};

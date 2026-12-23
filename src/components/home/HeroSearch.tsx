@@ -5,8 +5,8 @@ import locationIcon from "../../assets/images/location-icon.png";
 import propertyTypeIcon from "../../assets/images/property-type-icon.png";
 import searchWhiteIcon from "../../assets/images/search-white-icon.png";
 import plusIcon from "../../assets/images/plus-icon.png";
-import api from "../../api/axios";
 import { useNavigate } from "react-router-dom";
+import api from "../../api/axios";
 
 export type DropdownOption = {
     value: string;
@@ -20,59 +20,115 @@ function HeroSearch() {
     const [price, setPrice] = useState("");
     const [activeType, setActiveType] = useState(0);
     const tabRefs = useRef<(HTMLSpanElement | null)[]>([]);
-    const PROPERTY_TYPE_OPTIONS = [
-        { value: "stanovi", label: "Stanovi" },
-        { value: "kuce", label: "Kuće" },
-        { value: "sobe", label: "Sobe" },
-        { value: "ostali_tipovi_prostora", label: "Ostali tipovi prostora" },
-        { value: "gradjevinska_zemljista", label: "Građevinska zemljišta" },
-        { value: "poljoprivredna_zemljista", label: "Poljoprivredna zemljišta" },
-        { value: "vikendice_i_brvnare", label: "Vikendice i brvnare" },
-        { value: "stan_na_dan", label: "Stan na dan" },
-        { value: "poslovni_prostori", label: "Poslovni prostori" },
-        { value: "ugostiteljski_objekti", label: "Ugostiteljski objekti" },
-        { value: "sportski_objekti", label: "Sportski objekti" },
-        { value: "proizvodni_objekti", label: "Proizvodni objekti" },
-    ];
+    const [choices, setChoices] = useState<any>(null);
+
+useEffect(() => {
+    const fetchChoices = async () => {
+        try {
+            const res = await api.get("choices/");
+            const data = res.data;
+
+            setChoices(data); // OVO JE NEDOSTAJALO
+
+            const options = Object.entries(data.gradovi || {}).map(
+                ([value, label]) => ({
+                    value,
+                    label: String(label),
+                })
+            );
+
+            setCityOptions(options);
+        } catch (error) {
+            console.error("Greška pri učitavanju filtera:", error);
+        }
+    };
+
+    fetchChoices();
+}, []);
 
     const [sliderStyle, setSliderStyle] = useState({
-        left: 0,
-        width: 0,
-    });
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+});
     const navigate = useNavigate();
 
 
-    const handleSearch = () => {
-        navigate(`/search?city=${city}&category=${category}&max_price=${price}`);
-    };
 
-      useEffect(() => {
-        const fetchCities = async () => {
-                const res = await api.get("choices/");
+const handleSearch = () => {
+    const params = new URLSearchParams();
 
-                const options = Object.entries(res.data.gradovi).map(
-                    ([value, label]) => ({
-                        value,
-                        label: label as string,
-                    })
-                );
+    if (city) {
+        params.set("city", city);
+    }
 
-                setCityOptions(options);
-            };
+    if (category) {
+        const firstSubcategory =
+            choices?.kategorija_map?.[category]?.[0];
 
-            fetchCities();
-        }, []);
+        if (firstSubcategory) {
+            params.set("category", firstSubcategory);
+        }
+    }
+
+    if (price) {
+        params.set("cena-do", price);
+    }
+
+    if (activeType === 0) {
+        params.set("vrsta_oglasa", "prodaja");
+        navigate(`/pretraga?${params.toString()}`);
+        return;
+    }
+
+    if (activeType === 1) {
+        params.set("vrsta_oglasa", "iznajmljivanje");
+        navigate(`/pretraga?${params.toString()}`);
+        return;
+    }
+
+    if (activeType === 2) {
+        params.set("vrsta_oglasa", "stan_na_dan");
+        navigate(`/pretraga?${params.toString()}`);
+        return;
+    }
+
+    if (activeType === 3) {
+        params.set("vrsta_oglasa", "novogradnja");
+        navigate(`/pretraga?${params.toString()}`);
+    }
+};
+
+    const propertyTypeOptions: DropdownOption[] = Object.entries(
+        choices?.kategorija ?? {}
+    ).map(([value, label]) => ({
+        value,
+        label: String(label),
+    }));
 
     useEffect(() => {
+    const updateSlider = () => {
         const activeTab = tabRefs.current[activeType];
 
-        if (activeTab) {
-            setSliderStyle({
-                left: activeTab.offsetLeft,
-                width: activeTab.offsetWidth,
-            });
-        }
-    }, [activeType]);
+        if (!activeTab) return;
+
+        setSliderStyle({
+            left: activeTab.offsetLeft,
+            top: activeTab.offsetTop,
+            width: activeTab.offsetWidth,
+            height: activeTab.offsetHeight,
+        });
+    };
+
+    updateSlider();
+
+    window.addEventListener("resize", updateSlider);
+
+    return () => {
+        window.removeEventListener("resize", updateSlider);
+    };
+}, [activeType]);
 
     return (
         <section className={styles.hero}>
@@ -95,7 +151,9 @@ function HeroSearch() {
                                 className={styles["property-type-slider"]}
                                 style={{
                                     left: sliderStyle.left,
+                                    top: sliderStyle.top,
                                     width: sliderStyle.width,
+                                    height: sliderStyle.height,
                                 }}
                             ></div>
 
@@ -156,7 +214,7 @@ function HeroSearch() {
                         <div className={styles["property-filters-type"]}>
                             <Dropdown
                                 placeholder="Tip nekretnine"
-                                options={PROPERTY_TYPE_OPTIONS}
+                                options={propertyTypeOptions}
                                 value={category}
                                 onChange={setCategory}
                                 icon={propertyTypeIcon}

@@ -33,3 +33,16 @@
   height: 14px;
   margin-left: 10px;
 }
+
+@media (max-width: 600px) {
+  .basicInfoWrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .propertyInfo {
+    margin-left: 0;
+    justify-content: center;
+  }
+}

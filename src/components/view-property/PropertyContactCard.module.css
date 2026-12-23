@@ -1,70 +1,246 @@
+
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 
-  padding: 24px;
+    width: 100%;
+    padding: 22px;
+    box-sizing: border-box;
 
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  background: #fff;
+    background: #fff;
+    border: 1px solid #e5e8e6;
+    border-radius: 12px;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* PROFILE HEADER */
+
+.profileHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 54px;
+    height: 54px;
 
-  border-radius: 50%;
-  background: linear-gradient(90deg, #97b89d 0%, #B9C3BB 100%);
-  font-size: 20px;
-  font-weight: 600;
+    border-radius: 10px;
+    background: #e8efeb;
+
+    color: #41605b;
+    font-size: 17px;
+    font-weight: 700;
+
+    overflow: hidden;
 }
 
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
 }
 
-.label {
-  font-size: 13px;
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
-.info strong {
-  font-size: 17px;
-  
+.eyebrow {
+    color: #858585;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
 }
+
+.profileInfo h3 {
+    margin: 0;
+    color: #202522;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.accountType {
+    color: #777;
+    font-size: 12px;
+}
+
+/* VERIFIED */
+
+.verifiedBadge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+    background: #eaf3ed;
+
+    color: #41605b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INFORMATION */
+
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 16px 0;
+
+    border-top: 1px solid #ededed;
+    border-bottom: 1px solid #ededed;
+}
+
+.infoRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-transform: capitalize;
+}
+
+.infoLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #777;
+    font-size: 13px;
+}
+
+.infoLabel svg {
+    flex-shrink: 0;
+    color: #41605b;
+}
+
+.infoRow strong {
+    color: #252925;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ACTIONS */
 
 .actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
 .actions button {
-  width: 100%;
-  padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
 
-  border: none;
-  border-radius: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
 
-  font-size: 15px;
-  font-weight: 600;
+    border: none;
+    border-radius: 8px;
 
-  cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 180ms ease;
 }
 
-.actions button:last-child {
-  background: #41605b;
-  color: #fff;
+.messageButton {
+    background: #edf0ee;
+    color: #263b35;
+}
+
+.messageButton:hover {
+    background: #e1e8e3;
+}
+
+.callButton {
+    background: #41605b;
+    color: #fff;
+}
+
+.callButton:hover {
+    background: #304e49;
+}
+
+.callButton:disabled {
+    background: #aab7b1;
+    cursor: not-allowed;
+}
+
+/* OWNER */
+
+.ownerMessage {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+    color: #41605b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .card {
+        padding: 17px;
+        gap: 16px;
+    }
+
+    .profileHeader {
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .profileInfo h3 {
+        font-size: 15px;
+    }
+
+    .actions {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .actions button {
+        min-width: 0;
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .actions button svg {
+        width: 17px;
+        height: 17px;
+    }
 }

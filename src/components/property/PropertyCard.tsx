@@ -14,13 +14,14 @@ import type { Property } from "../../types/property";
 
 type Props = {
     property: Property;
+    isPreview?: boolean;
 };
 
-function PropertyCard({ property }: Props) {
+function PropertyCard({ property, isPreview = false }: Props) {
     return (
         <div className={styles.card}>
             <Link
-                to={`/property/${property.id}`}
+                to={`/nekretnina/${property.id}`}
                 className={styles.cardLink}
             >
                 <div className={styles.imageSection}>
@@ -41,6 +42,7 @@ function PropertyCard({ property }: Props) {
             <FavoriteButton
                 propertyId={property.id}
                 initialFavorite={property.is_favorite}
+                disabled={isPreview}
             />
         </div>
     );

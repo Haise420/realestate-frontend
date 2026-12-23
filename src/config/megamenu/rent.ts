@@ -1,26 +1,32 @@
+
 import type { MegaMenuConfig } from "./megamenu.types";
 
+const RENT = "vrsta_oglasa=iznajmljivanje";
+
+const categoryUrl = (category: string) =>
+    `/pretraga?${RENT}&kategorija=${category}`;
+
 export const rentMegaMenu: MegaMenuConfig = {
-    theme: "dark",
+    theme: "light",
     columns: [
         {
             title: "Gde ćeš živeti",
             items: [
                 {
                     label: "Stanovi",
-                    href: "/search?listing=sale&category=apartments",
+                    href: categoryUrl("garsonjera"),
                 },
                 {
                     label: "Kuće",
-                    href: "/search?listing=sale&category=houses",
+                    href: categoryUrl("porodicna_kuca"),
                 },
                 {
                     label: "Sobe",
-                    href: "/search?listing=sale&category=rooms",
+                    href: categoryUrl("sobe"),
                 },
                 {
                     label: "Ostali tipovi prostora",
-                    href: "/search?listing=sale&category=other",
+                    href: categoryUrl("garaze_i_parking_mesta"),
                 },
             ],
         },
@@ -29,7 +35,7 @@ export const rentMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "Poljoprivredna zemljišta",
-                    href: "/search?listing=sale&category=agricultural-land",
+                    href: categoryUrl("vocnjak"),
                 },
             ],
         },
@@ -38,19 +44,19 @@ export const rentMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "Poslovni prostori",
-                    href: "/search?listing=sale&category=office",
+                    href: categoryUrl("kancelarije"),
                 },
                 {
                     label: "Ugostiteljski objekti",
-                    href: "/search?listing=sale&category=hospitality",
+                    href: categoryUrl("restoran"),
                 },
                 {
                     label: "Sportski objekti",
-                    href: "/search?listing=sale&category=sports",
+                    href: categoryUrl("spa_centar"),
                 },
                 {
                     label: "Proizvodni objekti",
-                    href: "/search?listing=sale&category=industrial",
+                    href: categoryUrl("poljoprivredni_objekti"),
                 },
             ],
         },
@@ -59,19 +65,19 @@ export const rentMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "🔥 Hitna ponuda",
-                    href: "/urgent",
+                    href: `/pretraga?${RENT}&brza-pretraga=hitno`,
                 },
                 {
                     label: "Pretraga po gradu",
-                    href: "/search/cities",
+                    href: "/pretraga/cities",
                 },
                 {
                     label: "Stanovi do 400 €",
-                    href: "/search?max_price=40000",
+                    href: `/pretraga?${RENT}&kategorija=garsonjera&cena-do=400`,
                 },
                 {
                     label: "Kuće sa dvorištem",
-                    href: "/search?feature=garden",
+                    href: `/pretraga?${RENT}&kategorija=porodicna_kuca&brza-pretraga=kuca-sa-dvoristem`,
                 },
             ],
         },
@@ -82,13 +88,13 @@ export const rentMegaMenu: MegaMenuConfig = {
         highlightedText: "Nađi Gajbu.",
 
         action: {
-            label: "Vidi sve za prodaju →",
-            href: "/search?listing=sale",
+            label: "Vidi sve za izdavanje →",
+            href: `/pretraga?${RENT}`,
         },
 
         button: {
             label: "Postavi oglas",
-            href: "/add-property",
+            href: "/dodaj-nekretninu",
         },
     },
 };

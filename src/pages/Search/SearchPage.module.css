@@ -24,6 +24,19 @@
     gap: 2rem;
 }
 
+.resetButton {
+    height: 38px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    border: 1px solid #dfe4df;
+    background: #ffffff;
+    color: #41605b;
+}
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -32,7 +45,558 @@
 }
 
 .properties {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    place-items: center;
+}
+
+
+/* FILTER PANEL */
+
+.filters {
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    place-self: center;
+    padding: 14px 13px 12px;
+    background: #ffffff;
+    border: 1px solid #e5e8e4;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(35, 54, 47, 0.04);
+}
+
+.filterRow {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+}
+
+.cityField {
+    grid-column: span 2;
+    height: 42px;
+    overflow: visible;
+    z-index: 5;
+}
+
+.cityDropdown {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+
+.field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 42px;
+    border: 1px solid #c9ceca;
+    border-radius: 4px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.field:focus-within {
+    border-color: #41605b;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #35453f;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.field input::placeholder {
+    color: #929c97;
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.fieldIcon {
+    flex-shrink: 0;
+    padding-left: 10px;
+    color: #739c55;
+    font-size: 19px;
+}
+
+.fieldIcon + input {
+    padding-left: 7px;
+}
+
+/* FIRST ROW */
+
+.categoryField {
+    grid-column: span 2;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    height: 42px;
+}
+
+/* FLOATING LABELS */
+
+.floatingLabel,
+.listingLabel {
+    position: absolute;
+    top: -8px;
+    left: 10px;
+    z-index: 15;
+    padding: 0 5px;
+    background: #fff;
+    color: #7b8580;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    pointer-events: none;
+}
+
+/* CATEGORY */
+
+.categoryField {
+    grid-column: span 2;
+    height: 42px;
+}
+
+.categoryControl {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.categoryControl > div {
+    height: 100%;
+}
+
+
+
+.listingField {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-height: 22px;
+    padding: 4px;
+    border: 1px solid #dce1dd;
+    border-radius: 8px;
+    background: #fff;
+    grid-column: span 2;
+}
+
+.listingLabel {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    padding: 0 5px;
+    background: #fff;
+    color: #7b8580;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    z-index: 1;
+}
+
+.listingOptions {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+}
+
+.listingOption {
+    flex: 1;
+    min-height: 26px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #41605b;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.listingOption:hover {
+    background: #f4f0e5;
+}
+
+.listingOptionActive {
+    background: #41605b;
+    color: #fff;
+    border-color: #41605b;
+}
+
+.listingOptionActive:hover {
+    background: #344e49;
+    border-color: #344e49;
+}
+
+/* MAP */
+
+.mapButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    border: 1px solid #aeb8b2;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #41605b;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.mapButton:hover {
+    background: #f4f7f3;
+}
+
+.mapButton span {
+    font-size: 17px;
+}
+
+/* SECOND ROW */
+
+.addressField {
+    grid-column: span 2;
+}
+
+.distanceButton {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 42px;
+    border: 1px solid #c9ceca;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #41605b;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.distanceButton:hover {
+    background: #f5f7f4;
+}
+
+.distanceButton span {
+    color: #739c55;
+    font-size: 17px;
+}
+
+.floorField {
+    grid-column: span 2;
+}
+
+/* THIRD ROW */
+
+.filterRow:nth-of-type(3) .field {
+    grid-column: span 1;
+}
+
+.advertiserField {
+    grid-column: span 2 !important;
+}
+
+/* ACTIONS */
+
+.actionRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr 3fr;
+    gap: 9px;
+}
+.actionRow button {
+    height: 38px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.actionRow button:nth-child(1) {
+    border: 1px solid #aeb8b2;
+    background: #ffffff;
+    color: #41605b;
+    font-weight: 600;
+    font-size: 13px
+}
+
+.actionRow button:nth-child(1) svg{
+    height: 26px;
+    width: 26px;
+}
+
+.aiButton {
+    border: 1px solid #aeb8b2;
+    background: #ffffff;
+    color: #41605b;
+    font-weight: 600;
+}
+
+.aiButton:hover {
+    background: #f4f7f3;
+}
+
+.advancedButton {
+    border: 1px solid #dfe4df;
+    background: #ffffff;
+    color: #41605b;
+}
+
+.advancedButton:hover,
+.activeButton {
+    background: #f1f5ef;
+    border-color: #739c55;
+}
+
+.submitButton {
+    border: 1px solid #7da653;
+    background: #41605B;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.submitButton:hover {
+    background: rgb(49, 67, 33);
+}
+
+/* ADVANCED FILTERS */
+
+.advancedPanel {
+    padding: 14px;
+    border: 1px solid #e5e8e4;
+    border-radius: 5px;
+    background: #f8f9f6;
+}
+
+.advancedPanel span {
+    color: #41605b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.advancedPanel p {
+    margin: 6px 0 0;
+    color: #87918b;
+    font-size: 12px;
+}
+
+/* QUICK FILTERS */
+
+.quickFilters {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 1px;
+}
+
+.quickFiltersLabel {
+    color: #82908a;
+    font-size: 10px;
+    letter-spacing: 0.35px;
+}
+
+.quickFilterList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.quickFilter {
+    padding: 6px 11px;
+    border: 1px solid #dfe4df;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #61736b;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quickFilter:hover {
+    border-color: #8ba77a;
+    color: #41605b;
+}
+
+.quickFilterActive {
+    border-color: #739c55;
+    background: #f0f5ec;
+    color: #41605b;
+}
+
+.listingFieldFull {
+    grid-column: span 2;
+    min-height: 42px;
+}
+
+.advertiserField {
+    grid-column: span 2 !important;
+}
+/* RESULTS */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 28px 0 18px;
+}
+
+.toolbar h2 {
+    margin: 0;
+    color: #41605b;
+    font-family: "Recoleta", serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-left: 30px;
+}
+
+.toolbar h2 span {
+    color: #739c55;
+}
+
+
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    border: 1px solid #e5e8e4;
+    border-radius: 8px;
+    color: #82908a;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .page {
+        padding: 20px;
+    }
+
+    .filterRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .categoryField,
+    .cityField,
+    .addressField,
+    .distanceButton,
+    .floorField,
+    .advertiserField {
+        grid-column: span 1;
+    }
+
+    .actionRow {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .submitButton {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 14px 12px 40px;
+    }
+
+    .filters {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .filterRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .categoryField {
+        grid-column: span 2;
+    }
+
+    .cityField {
+        grid-column: span 2;
+    }
+
+    .addressField {
+        grid-column: span 2;
+    }
+
+    .distanceButton {
+        grid-column: span 1;
+        font-size: 11px;
+    }
+
+    .floorField {
+        grid-column: span 1;
+    }
+
+    .filterRow:nth-of-type(3) .field {
+        grid-column: span 1;
+    }
+
+    .advertiserField {
+        grid-column: span 2 !important;
+    }
+
+    .actionRow {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+
+    .actionRow button {
+        font-size: 12px;
+    }
+
+    .submitButton {
+        grid-column: 1 / -1;
+    }
+
+    .quickFilterList {
+        gap: 6px;
+    }
+
+    .quickFilter {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+
+    .toolbar {
+        margin: 22px 0 14px;
+    }
+
+    .toolbar h2 {
+        font-size: 19px;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
 }

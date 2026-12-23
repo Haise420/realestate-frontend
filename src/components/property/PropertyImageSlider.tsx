@@ -44,9 +44,11 @@ function PropertyImageSlider({ property }: Props) {
                 {images.map((image) => (
                     <SwiperSlide key={image.image}>
                         <img
-                            src={image.image}
+                            src={image.medium || image.image}
                             alt={property.title}
                             className={styles.image}
+                            loading="lazy"
+                            decoding="async"
                         />
                     </SwiperSlide>
                 ))}

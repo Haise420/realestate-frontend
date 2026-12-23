@@ -1,19 +1,325 @@
+
 .button {
     position: absolute;
     top: 16px;
     right: 16px;
-    border: 1px solid #3d302921;
     z-index: 10;
-    background: #FFFDF7;
+
     width: 40px;
     height: 40px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 0;
+    border: 1px solid #3d302921;
     border-radius: 8px;
+
+    background: #FFFDF7;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
 }
 
-.button img{ 
+.button:hover {
+    background: #fff;
+}
+
+.button:active {
+    transform: scale(0.94);
+}
+
+.button:focus-visible {
+    outline: 2px solid #41605B;
+    outline-offset: 3px;
+}
+
+.button:disabled {
+    cursor: default;
+}
+
+.iconWrapper {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart {
+    position: relative;
+    z-index: 2;
     width: 20px;
     height: 17px;
+}
+
+.animate .heart {
+    animation: heartPop 650ms cubic-bezier(.2, 1.5, .4, 1);
+}
+
+/* Sparkles */
+
+.sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+ 
+}
+
+.sparkle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 3px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        #41605B,
+        #39766b
+    );
+
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle));
+}
+
+.animate .sparkle {
+    animation: sparkleBurst 800ms ease-out var(--delay) forwards;
+}
+
+.sparkle:nth-child(2n) {
+    width: 3px;
+    height: 8px;
+    background: #B9C3BB;
+}
+
+.sparkle:nth-child(3n) {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+@keyframes sparkleBurst {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%)
+            rotate(var(--angle))
+            translateY(0)
+            scale(.2);
+    }
+
+    25% {
+    opacity: 1;
+    transform: translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-16px)
+        scale(1.2);
+}
+
+100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+        rotate(var(--angle))
+        translateY(-32px)
+        scale(.5);
+}
+}
+
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.45) rotate(-10deg); }
+    45% { transform: scale(.85) rotate(8deg); }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    20% {
+        transform: scale(1.5) rotate(-12deg);
+        filter: drop-shadow(0 0 8px #f16c8c);
+    }
+
+    40% {
+        transform: scale(0.85) rotate(8deg);
+    }
+
+    60% {
+        transform: scale(1.2) rotate(-4deg);
+        filter: drop-shadow(0 0 12px #f16c8c);
+    }
+
+    80% {
+        transform: scale(0.95) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+}
+
+
+/* Gradient koji se širi iza srca */
+
+.glow {
+    position: absolute;
+    z-index: 1;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #f36b8b 0%,
+        #f5a0b8 35%,
+        #f9d5df 60%,
+        transparent 75%
+    );
+
+    opacity: 0;
+    transform: scale(0.3);
+    pointer-events: none;
+}
+
+.animateGlow {
+    animation: gradientBurst 750ms ease-out forwards;
+}
+
+/* Linijice koje izlete iz centra */
+
+.particles {
+    position: absolute;
+    z-index: 3;
+
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+
+    width: 2px;
+    height: 7px;
+
+    border-radius: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        #f16c8c,
+        #f8b6c9
+    );
+
+    opacity: 0;
+
+    transform: rotate(var(--particle-angle)) translateY(0);
+    animation: particleBurst 550ms ease-out forwards;
+}
+
+.particle:nth-child(2n) {
+    width: 2px;
+    height: 5px;
+    background: #d98b9f;
+    animation-delay: 25ms;
+}
+
+.particle:nth-child(3n) {
+    height: 4px;
+    background: #e5b56b;
+    animation-delay: 50ms;
+}
+
+/* Animacije */
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.4);
+    }
+
+    45% {
+        transform: scale(0.85);
+    }
+
+    65% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes gradientBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(2px);
+    }
+
+    25% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(3.5);
+        filter: blur(6px);
+    }
+}
+
+@keyframes particleBurst {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--particle-angle)) translateY(0) scale(0.5);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(var(--particle-angle)) translateY(-18px) scale(1);
+    }
+}
+
+/* Poštovanje korisničkog podešavanja za smanjeno kretanje */
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .heart,
+    .glow,
+    .particle {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .particles {
+        display: none;
+    }
 }

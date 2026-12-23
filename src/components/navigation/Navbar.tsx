@@ -1,16 +1,26 @@
+
 import { useState, useRef, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+    
+    House,
+    Settings,
+    LogOut,
+    UserRound,
+} from "lucide-react";
 import styles from "./Navbar.module.css";
+import MobileMenu from "./mobile/MobileMenu";
 import navImg from "../../assets/images/nav-logo.png";
 import addPropertyImg from "../../assets/images/add-property.png";
-import searchIcon from "../../assets/images/search-icon.png";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+
+
 import { useAuth } from "../../context/AuthContext";
+
 import type { NavbarConfig } from "../../config/navbar/navbar.types";
-import NavItem from "./NavItem";
-import MegaMenu from "./MegaMenu";
 import type { MegaMenuConfig } from "../../config/megamenu/megamenu.types";
 
+import NavItem from "./NavItem";
+import MegaMenu from "./MegaMenu";
 
 type NavbarProps = {
     introFinished: boolean;
@@ -18,44 +28,55 @@ type NavbarProps = {
 };
 
 function Navbar({ introFinished, config }: NavbarProps) {
-
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth();
+
+    const { isAuthenticated, logout, user } = useAuth();
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    // Account dropdown
+    const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+    const accountMenuRef = useRef<HTMLDivElement>(null);
+
+    // Mega menu
     const [activeMegaMenu, setActiveMegaMenu] =
-    useState<MegaMenuConfig | null>(null);
-    const [, setIsMenuZoneHovered] =
-        useState(false);
-    const [searchOpen, setSearchOpen] = useState(false);
+        useState<MegaMenuConfig | null>(null);
+
+    const [, setIsMenuZoneHovered] = useState(false);
+
     const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const searchRef = useRef<HTMLDivElement>(null);
-    const inputRef = useRef<HTMLInputElement>(null);
-    const handleSearchClick = () => {
-        if (!searchOpen) {
-            setSearchOpen(true);
-            return;
-        }
 
-        const query = searchQuery.trim();
 
-        if (!query) return;
+    // User information
+    const fullName = user
+        ? `${user.first_name ?? ""}`.trim()
+        : "Korisnik";
 
-        navigate(`/search?q=${encodeURIComponent(query)}`);
-            };
-    const [searchQuery, setSearchQuery] = useState("");
+    const initials =
+        fullName !== "Korisnik"
+            ? fullName
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .map((part) => part[0])
+                  .slice(0, 2)
+                  .join("")
+                  .toUpperCase()
+            : "K";
 
-    useEffect(() => {
-        if (searchOpen) {
-            inputRef.current?.focus();
-        }
-    }, [searchOpen]);
 
+    // Logout handler
+    const handleLogout = () => {
+        logout();
+        setAccountMenuOpen(false);
+        navigate("/", { replace: true });
+    };
+
+    // Close account dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
-                searchRef.current &&
-                !searchRef.current.contains(event.target as Node)
+                accountMenuRef.current &&
+                !accountMenuRef.current.contains(event.target as Node)
             ) {
-                setSearchOpen(false);
+                setAccountMenuOpen(false);
             }
         };
 
@@ -66,11 +87,12 @@ function Navbar({ introFinished, config }: NavbarProps) {
         };
     }, []);
 
-
+    // Close account dropdown with Escape
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
-                setSearchOpen(false);
+                setAccountMenuOpen(false);
+                setActiveMegaMenu(null);
             }
         };
 
@@ -81,6 +103,8 @@ function Navbar({ introFinished, config }: NavbarProps) {
         };
     }, []);
 
+
+
     return (
         <header
             className={`${styles.header} ${
@@ -88,13 +112,14 @@ function Navbar({ introFinished, config }: NavbarProps) {
             }`}
         >
             <nav className={styles.navbar}>
-
+                {/* Logo */}
                 <div className={styles.logo}>
-                    <a href="/">
+                    <Link to="/">
                         <img src={navImg} alt="Nađi Gajbu Logo" />
-                    </a>
+                    </Link>
                 </div>
 
+                {/* Main navigation */}
                 <div
                     className={styles.megaMenuZone}
                     onMouseEnter={() => {
@@ -104,7 +129,6 @@ function Navbar({ introFinished, config }: NavbarProps) {
 
                         setIsMenuZoneHovered(true);
                     }}
-
                     onMouseLeave={() => {
                         setIsMenuZoneHovered(false);
 
@@ -114,8 +138,7 @@ function Navbar({ introFinished, config }: NavbarProps) {
                     }}
                 >
                     <ul className={styles.navigation}>
-
-                        {config.items.map(item => (
+                        {config.items.map((item) => (
                             <NavItem
                                 key={item.label}
                                 item={item}
@@ -123,63 +146,134 @@ function Navbar({ introFinished, config }: NavbarProps) {
                                 isActive={activeMegaMenu === item.megaMenu}
                             />
                         ))}
-
                     </ul>
-
 
                     {activeMegaMenu && (
                         <div className={styles.dropdown}>
                             <MegaMenu config={activeMegaMenu} />
                         </div>
                     )}
-
                 </div>
 
+                {/* Right actions */}
                 <div className={styles.actions}>
-                    <div
-                        ref={searchRef}
-                        className={`${styles.search} ${
-                            searchOpen ? styles.searchOpen : ""
-                        }`}
+                    {/* Search */}
+                    
+
+                    <button
+                        type="button"
+                        className={styles.mobileMenuButton}
+                        onClick={() => setMobileMenuOpen(true)}
+                        aria-label="Otvori meni"
+                        aria-expanded={mobileMenuOpen}
                     >
-                        <input
-                            ref={inputRef}
-                            type="text"
-                            placeholder="Pretraži..."
-                            className={styles.searchInput}
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
+                        ☰
+                    </button>
 
-                        <button
-                            type="button"
-                            className={styles.searchButton}
-                            onClick={handleSearchClick}
-                        >
-                            <img src={searchIcon} alt="Pretraži" />
-                        </button>
-                    </div>
-
-                    <button className={styles["add-property"]}
-                     onClick={() => navigate("/add-property")}>
+                    {/* Add property */}
+                    <button
+                        type="button"
+                        className={styles["add-property"]}
+                        onClick={() => navigate("/dodaj-nekretninu")}
+                    >
                         <img src={addPropertyImg} alt="Postavi oglas" />
                         Postavi oglas
-                        
-                        </button>
+                    </button>
 
-                {isAuthenticated ? (
-                    <Link to="/profile">Nalog</Link>
-                ) : (
-                    <Link to="/login">Prijavi se</Link>
-                )}
+                    {/* Authenticated user */}
+                    {isAuthenticated ? (
+                        <div
+                            className={styles.accountMenuWrapper}
+                            ref={accountMenuRef}
+                        >
+                            <button
+                                type="button"
+                                className={styles.accountButton}
+                                onClick={() =>
+                                    setAccountMenuOpen((prev) => !prev)
+                                }
+                                aria-expanded={accountMenuOpen}
+                                aria-haspopup="true"
+                            >
+                                <span className={styles.smallAvatar}>
+                                    {initials}
+                                </span>
+
+                                <span className={styles.accountName}>
+                                    {fullName}
+                                </span>
+
+                                <span
+                                    className={
+                                        accountMenuOpen
+                                            ? styles.accountCaretOpen
+                                            : styles.accountCaret
+                                    }
+                                    aria-hidden="true"
+                                >
+                                    ⌄
+                                </span>
+                            </button>
+
+                            {accountMenuOpen && (
+                                <div className={styles.accountDropdown}>
+                                    <Link
+                                        to="/moj-nalog"
+                                        onClick={() =>
+                                            setAccountMenuOpen(false)
+                                        }
+                                    >
+                                       <UserRound />
+                                        Moj profil
+                                    </Link>
+
+                                    <Link
+                                        to="/"
+                                        onClick={() =>
+                                            setAccountMenuOpen(false)
+                                        }
+                                    >
+                                        <House />
+                                        Početna
+                                    </Link>
+
+                                    <Link
+                                        to="/podesavanja"
+                                        onClick={() =>
+                                            setAccountMenuOpen(false)
+                                        }
+                                    >
+                                        <Settings />
+                                        Podešavanja
+                                    </Link>
+
+                                    <div className={styles.dropdownDivider} />
+
+                                    <button
+                                        type="button"
+                                        className={styles.logoutItem}
+                                        onClick={handleLogout}
+                                    >
+                                        <LogOut />
+                                        Odjavi se
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <Link to="/prijava">Prijavi se</Link>
+                    )}
                 </div>
-
-                
-
-
             </nav>
 
-
+            <MobileMenu
+                isOpen={mobileMenuOpen}
+                config={config}
+                isAuthenticated={isAuthenticated}
+                fullName={fullName}
+                onClose={() => setMobileMenuOpen(false)}
+                onLogout={handleLogout}
+            />
         </header>
     );
 }

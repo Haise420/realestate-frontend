@@ -18,7 +18,7 @@ export const landingNavbar = {
 
         label: "Postavi oglas",
 
-        href: "/add-property"
+        href: "/dodaj-nekretninu"
 
     }
 

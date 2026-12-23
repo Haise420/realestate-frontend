@@ -1,0 +1,171 @@
+:global(.settings-card) {
+    background: #ffffff;
+    border: 1px solid #e7eae8;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+:global(.settings-card-header) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+:global(.settings-card-header h2) {
+    font-size: 19px;
+    margin: 0 0 7px;
+    color: #263b36;
+}
+
+:global(.settings-card-header p) {
+    font-size: 14px;
+    color: #78847f;
+    margin: 0;
+}
+
+:global(.settings-form-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+:global(.settings-form-grid label),
+:global(.settings-password-fields label) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #354740;
+}
+
+:global(.settings-form-grid input),
+:global(.settings-form-grid select),
+:global(.settings-form-grid textarea),
+:global(.settings-password-fields input) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #e1e6e2;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #263b36;
+    font: inherit;
+    font-weight: 400;
+    outline: none;
+}
+
+:global(.settings-form-grid input:focus),
+:global(.settings-form-grid select:focus),
+:global(.settings-form-grid textarea:focus),
+:global(.settings-password-fields input:focus) {
+    border-color: #41605b;
+}
+
+:global(.settings-form-grid input:disabled) {
+    background: #f4f6f4;
+    color: #87918c;
+    cursor: not-allowed;
+}
+
+:global(.full-width) {
+    grid-column: 1 / -1;
+}
+
+:global(.settings-card-footer) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0ed;
+}
+
+:global(.settings-card-footer button) {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    background: #41605b;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+:global(.settings-card-footer button:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+:global(.settings-error) {
+    color: #c34c4c;
+    font-size: 13px;
+}
+
+:global(.settings-success) {
+    color: #39815e;
+    font-size: 13px;
+}
+
+:global(.agency-status) {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+:global(.agency-status.approved) {
+    background: #e8f3ec;
+    color: #347450;
+}
+
+:global(.agency-status.pending) {
+    background: #fff3df;
+    color: #9a6a23;
+}
+
+:global(.field-counter) {
+    font-size: 11px;
+    color: #89938e;
+    text-align: right;
+}
+
+:global(.settings-password-fields) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+:global(.password-visibility) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #65736d;
+}
+
+@media (max-width: 650px) {
+    :global(.settings-form-grid),
+    :global(.settings-password-fields) {
+        grid-template-columns: 1fr;
+    }
+
+    :global(.settings-card) {
+        padding: 18px;
+    }
+
+    :global(.settings-card-footer) {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    :global(.settings-card-footer button) {
+        width: 100%;
+    }
+}

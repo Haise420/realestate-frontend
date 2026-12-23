@@ -1,22 +1,22 @@
 import type { MegaMenuConfig } from "./megamenu.types";
 
 export const newBuildMegaMenu: MegaMenuConfig = {
-    theme: "dark",
+    theme: "light",
     columns: [
         {
             title: "Istraži",
             items: [
                 {
                     label: "Svi projekti",
-                    href: "/new-build",
+                    href: "/pretraga?vrsta_oglasa=novogradnja",
                 },
                 {
                     label: "Interaktivna mapa",
-                    href: "/new-build/map",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&prikaz=mapa",
                 },
                 {
                     label: "Lista investitora",
-                    href: "/investors",
+                    href: "/investitori",
                 },
             ],
         },
@@ -25,15 +25,15 @@ export const newBuildMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "U izgradnji",
-                    href: "/new-build?status=construction",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&status=construction",
                 },
                 {
                     label: "Useljivi",
-                    href: "/new-build?status=ready",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&status=ready",
                 },
                 {
                     label: "Najava",
-                    href: "/new-build?status=announcement",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&status=announcement",
                 },
             ],
         },
@@ -42,15 +42,15 @@ export const newBuildMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "Beograd",
-                    href: "/new-build?city=beograd",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&grad=beograd",
                 },
                 {
                     label: "Novi Sad",
-                    href: "/new-build?city=novi-sad",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&grad=novi-sad",
                 },
                 {
                     label: "Niš",
-                    href: "/new-build?city=nis",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&grad=nis",
                 },
             ],
         },
@@ -59,19 +59,19 @@ export const newBuildMegaMenu: MegaMenuConfig = {
             items: [
                 {
                     label: "⭐ Premium projekti",
-                    href: "/new-build/premium",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&brza-pretraga=premium-projekti",
                 },
                 {
                     label: "🆕 Novo u ponudi",
-                    href: "/new-build/new",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&brza-pretraga=novo-u-ponudi",
                 },
                 {
                     label: "Do 2.000 €/m²",
-                    href: "/new-build?max_price_m2=2000",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&cena-po-m2-do=2000",
                 },
                 {
                     label: "Uskoro useljivi",
-                    href: "/new-build?status=soon",
+                    href: "/pretraga?vrsta_oglasa=novogradnja&brza-pretraga=uskoro-useljivi",
                 },
             ],
         },
@@ -83,12 +83,12 @@ export const newBuildMegaMenu: MegaMenuConfig = {
 
         action: {
             label: "Pretraga po datumu →",
-            href: "/new-build?sort=date",
+            href: "/pretraga?vrsta_oglasa=novogradnja&sort=date",
         },
 
         button: {
             label: "Postavi oglas",
-            href: "/add-property",
+            href: "/dodaj-nekretninu",
         },
     },
 };

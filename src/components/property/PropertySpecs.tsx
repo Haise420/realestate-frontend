@@ -8,13 +8,20 @@ type Props = {
 };
 
 function PropertySpecs({ property }: Props) {
-    const specs = getPropertySpecs(property);
+    const limit =
+        ["stan_na_dan", "agricultural_land", "construction_land"].includes(
+            property.type
+        )
+            ? 2
+            : 3;
+
+    const specs = getPropertySpecs(property).slice(0, limit);
 
     return (
         <div className={styles.specs}>
             {specs.map((spec, index) => (
                 <Fragment key={spec}>
-                    <span 
+                    <span
                         className={index === 1 ? styles.area : ""}
                     >
                         {spec}

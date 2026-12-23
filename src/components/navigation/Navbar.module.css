@@ -48,6 +48,97 @@
 }
 
 
+.accountMenuWrapper {
+    position: relative;
+}
+
+.accountButton {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.smallAvatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #41605b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.accountName {
+    white-space: nowrap;
+}
+
+.accountCaret,
+.accountCaretOpen {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.accountCaretOpen {
+    transform: rotate(180deg);
+}
+
+.accountDropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e5e8e4;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.accountDropdown a,
+.accountDropdown button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #41605b;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.accountDropdown a:hover,
+.accountDropdown button:hover {
+    background: #f4f0e5;
+}
+
+.dropdownDivider {
+    height: 1px;
+    background: #e5e8e4;
+    margin: 6px 0;
+}
+
+.accountDropdown .logoutItem {
+    color: #c0392b;
+}
+
+
+
 .search img{
     width: 20px;
     height: 20px;
@@ -211,4 +302,94 @@
     padding-right: 10px;
 
     pointer-events: auto;
+}
+
+
+.mobileMenuButton {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #183D36;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        height: 72px;
+        padding: 0 16px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .megaMenuZone {
+        display: none;
+    }
+
+    .mobileMenuButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .add-property {
+        display: none;
+    }
+
+    .accountMenuWrapper,
+    .actions > a {
+        display: none;
+    }
+
+    .actions {
+        gap: 12px;
+    }
+
+    .logo img {
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        height: 64px;
+        padding: 0 14px;
+    }
+
+    .logo img {
+        height: 32px;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .search {
+        width: auto;
+        overflow: visible;
+    }
+
+    .searchInput {
+        display: none;
+    }
+
+    .searchButton {
+        width: 32px;
+        height: 36px;
+    }
+
+    .accountButton {
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .accountName {
+        display: none;
+    }
+
+    .accountMenuWrapper {
+        display: block;
+    }
 }

@@ -1,7 +1,7 @@
-import api from "./axios";
-import axios from "axios";
 
-// 📝 REGISTER
+import api from "./axios";
+
+// REGISTER
 export const register = async (data: any) => {
   console.log("REGISTER REQUEST:", data);
 
@@ -12,8 +12,7 @@ export const register = async (data: any) => {
   return res.data;
 };
 
-
-
+// LOGIN
 export const login = async (email: string, password: string) => {
   const payload = {
     email: email.trim(),
@@ -22,16 +21,7 @@ export const login = async (email: string, password: string) => {
 
   console.log("LOGIN REQUEST:", payload);
 
-  // ❗ direktno axios, bez interceptora
-  const res = await axios.post(
-    "http://127.0.0.1:8000/api/auth/login/",
-    payload,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
+  const res = await api.post("auth/login/", payload);
 
   console.log("LOGIN RESPONSE:", res.data);
 
@@ -43,11 +33,8 @@ export const getMe = () => {
   return api.get("/auth/me/");
 };
 
-// logout (frontend-only)
+// LOGOUT
 export const logout = () => {
-  // frontend-only logout: clear tokens and navigate to home
   localStorage.removeItem("access");
   localStorage.removeItem("refresh");
-
-
 };

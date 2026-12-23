@@ -1,0 +1,174 @@
+
+.section {
+    width: 100%;
+    padding: 32px 24px 40px;
+    background: #f7f7f7;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.title {
+    margin: 0 0 22px;
+    text-align: center;
+    color: #222;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.card {
+    min-width: 0;
+    min-height: 180px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 5px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #dedede;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+.card span {
+    text-transform: capitalize;
+}
+
+.logoWrapper {
+    width: 100%;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.card:hover .logo {
+    transform: scale(1.04);
+}
+
+.logoPlaceholder {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f1f1f1;
+    color: #555;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.name {
+    width: 100%;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #292929;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.city {
+    margin-top: 5px;
+    color: #999;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        min-height: 170px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .section {
+        padding: 26px 16px 32px;
+    }
+
+    .title {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .card {
+        min-height: 145px;
+        padding: 8px 6px;
+    }
+
+    .logoWrapper {
+        height: 78px;
+        margin-bottom: 8px;
+    }
+
+    .name {
+        font-size: 11px;
+        min-height: 30px;
+    }
+
+    .city {
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .logoPlaceholder {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

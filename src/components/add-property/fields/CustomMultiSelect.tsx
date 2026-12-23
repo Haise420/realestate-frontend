@@ -73,7 +73,9 @@ const CustomMultiSelect = ({
         >
           <span className={styles.selectedText}>
             {selectedLabels.length > 0
-              ? selectedLabels.join(", ")
+              ? selectedLabels.length === 1
+                ? selectedLabels[0]
+                : `${selectedLabels.length} izabrano`
               : placeholder}
           </span>
 

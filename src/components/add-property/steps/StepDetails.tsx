@@ -85,6 +85,7 @@ const StepDetails = ({
           form={form}
           choices={choices}
           updateField={updateField}
+          categoryGroup={group}
         />
       ))}
     </section>

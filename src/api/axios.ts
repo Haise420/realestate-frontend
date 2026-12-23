@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api/",
+  baseURL: "/api/",
 
 });
 
@@ -37,12 +37,9 @@ api.interceptors.response.use(
       }
 
       try {
-        const res = await axios.post(
-          "http://127.0.0.1:8000/api/auth/refresh/",
-          {
+        const res = await api.post("auth/refresh/", {
             refresh,
-          }
-        );
+        });
 
         localStorage.setItem("access", res.data.access);
 

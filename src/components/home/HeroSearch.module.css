@@ -76,16 +76,19 @@
 .property-type-slider {
     position: absolute;
     top: 2px;
-    left: 2;
-
+    left: 2px;
     height: calc(100% - 4px);
 
     border-radius: .4rem;
     background: #41605B;
 
+    pointer-events: none;
+
     transition:
         left .3s ease,
-        width .3s ease;
+        top .3s ease,
+        width .3s ease,
+        height .3s ease;
 }
 
 .property-filters{
@@ -219,5 +222,190 @@
     100% {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 30px 16px 42px;
+        overflow: hidden;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .content h1 {
+        font-size: clamp(2.8rem, 11vw, 3.8rem);
+        line-height: 1.1;
+        margin-top: 8px;
+    }
+
+    .content p {
+        width: 100%;
+        max-width: 330px;
+        padding: 0 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 10px;
+    }
+
+    /* Cela forma */
+    .search-filters {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+    }
+
+    /* Tabovi: 2 reda po 2 opcije */
+    .property-type-wrapper {
+        width: 100%;
+        margin-top: 22px;
+    }
+
+    .property-type {
+        width: 100%;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        padding: 4px;
+        margin-top: 0;
+    }
+
+    .property-type span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 42px;
+        padding: 8px 3px;
+        font-size: 12px;
+        text-align: center;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+
+    .property-type-slider {
+        border-radius: 7px;
+    }
+
+    /* Filteri */
+    .property-filters {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+        align-items: stretch;
+    }
+
+    .property-filters-location,
+    .property-filters-type {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .property-filters-location > *,
+    .property-filters-type > * {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .price-input {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .price-input input {
+        width: 100%;
+        height: 50px;
+        padding: 14px 12px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    .price-input label {
+        left: 12px;
+        font-size: 13px;
+    }
+
+    .hero-search-button {
+        grid-column: 2;
+        width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        padding: 10px;
+        justify-content: center;
+        gap: 7px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .hero-search-button img {
+        width: 19px;
+    }
+
+    .advanced-search-wrapper {
+        grid-column: 1 / -1;
+        flex-basis: auto;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    .advanced-search {
+        justify-content: center;
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .content h1 {
+        font-size: 2.6rem;
+    }
+
+    .property-type span {
+        font-size: 11px;
+    }
+
+    .hero-search-button {
+        font-size: 13px;
+        gap: 5px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .property-type {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 42px);
+        width: 100%;
+        box-sizing: border-box;
+        gap: 2px;
+        padding: 4px;
+        margin-top: 22px;
+    }
+
+    .property-type span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 0;
+        padding: 8px 3px;
+        font-size: 12px;
+        white-space: nowrap;
+        box-sizing: border-box;
     }
 }

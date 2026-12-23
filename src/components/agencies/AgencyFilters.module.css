@@ -1,0 +1,11 @@
+
+.filters {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.filters > * {
+    width: 100%;
+    min-width: 0;
+}

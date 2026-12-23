@@ -1,32 +1,61 @@
+
 .fieldGroup {
   display: grid;
   gap: 16px;
   width: 100%;
+  padding: 10px 0;
+  box-sizing: border-box;
 }
 
-.fieldGroup {
-  padding: 10px 0px;
+.fieldGroup > * {
+  min-width: 0;
 }
-
-
-
 
 .columns1 {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .columns2 {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .columns3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .columns4 {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .columns5 {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .columns5,
+  .columns4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .fieldGroup {
+    gap: 12px;
+  }
+
+  .fieldGroup label{
+    overflow: hidden;
+  }
+
+  .columns3,
+  .columns4,
+  .columns5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

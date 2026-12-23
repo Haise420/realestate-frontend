@@ -1,21 +1,36 @@
-
 export const REQUIRED_FIELDS = new Set([
-  // Wizard
   "listing_type",
   "category",
-
-  // Osnovni podaci
   "price",
   "area",
-
-  // Lokacija
   "country",
   "city",
   "address",
-
-  // Opis
   "description",
-
-  // Ostalo
   "structure",
 ]);
+
+export const CATEGORY_REQUIRED_FIELDS: Record<string, string[]> = {
+  poljoprivredna_zemljista: [
+    "price",
+    "land_area_in_ares",
+    "city",
+    "address",
+    "description",
+  ],
+};
+
+export const isFieldRequired = (
+  field: string,
+  categoryGroup?: string
+) => {
+  const categoryFields = categoryGroup
+    ? CATEGORY_REQUIRED_FIELDS[categoryGroup]
+    : undefined;
+
+  if (categoryFields) {
+    return categoryFields.includes(field);
+  }
+
+  return REQUIRED_FIELDS.has(field);
+};

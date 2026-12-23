@@ -6,9 +6,10 @@
 }
 
 .specs span {
-    width: 100px;
+    width: auto;
     text-align: center;
     color: #69655E;
+    white-space: nowrap;
 }
 
 .divider {

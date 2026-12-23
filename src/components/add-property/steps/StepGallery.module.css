@@ -28,3 +28,59 @@
   line-height: 1.5;
   color: #6f6b65;
 }
+
+
+
+
+@media (max-width: 600px) {
+  .stepGallery {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .galleryColumn,
+  .previewColumn {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .previewColumn {
+    display: none;
+  }
+
+  .stepGallery.previewMode .galleryColumn {
+    display: none;
+  }
+
+  .stepGallery.previewMode {
+    display: block;
+  }
+
+  .previewColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sectionHeader {
+    margin-bottom: 16px;
+    place-self: start;
+  }
+
+
+
+  .mobilePreviewButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .mobileBackButton {
+    background: #FFFDF7;
+    color: #183D36;
+    border: 1px solid #D7D1C3;
+  }
+}

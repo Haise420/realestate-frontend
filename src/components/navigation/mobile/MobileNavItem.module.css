@@ -1,0 +1,30 @@
+
+.item {
+    border-bottom: 1px solid #E5E8E4;
+}
+
+.link,
+.trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 19px 0;
+    background: transparent;
+    border: none;
+    color: #183D36;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.chevron {
+    transition: transform .25s ease;
+}
+
+.open {
+    transform: rotate(180deg);
+}

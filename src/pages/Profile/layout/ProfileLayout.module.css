@@ -1,0 +1,115 @@
+.dashboard {
+    --green: #41605b;
+    --green-dark: #304d48;
+    --text: #242b29;
+    --muted: #7b8581;
+    --line: #e7eae8;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: 100vh;
+    background: #fafbf9;
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+.sidebar { position: sticky; top: 0; display: flex; flex-direction: column; min-height: 100vh; padding: 24px 16px 20px; background: #fff; border-right: 1px solid var(--line); box-sizing: border-box; }
+.sidebarTop { display: flex; align-items: center; gap: 9px; padding: 0 10px 34px; }
+.logo { width: 160px; height: auto; object-fit: contain; }
+.sideNav { display: flex; flex-direction: column; gap: 5px; }
+.navItem { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px; border: 0; border-radius: 7px; background: transparent; color: #53615c; text-align: left; text-decoration: none; font: inherit; font-size: 13px; box-sizing: border-box; transition: background .18s ease, color .18s ease; }
+.navItem:hover, .navItemActive { background: #e8f0ed; color: var(--green-dark); }
+.navIcon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; }
+.navIcon img { width: 16px; height: 16px; object-fit: contain; }
+.navDivider { height: 1px; margin: 12px 4px; background: var(--line); }
+.sidebarHelp { margin-top: auto; padding: 20px 8px 0; font-size: 12px; }
+.sidebarHelp strong { font-weight: 600; }
+.sidebarHelp p { color: var(--muted); margin: 8px 0 12px; }
+.helpContact { display: block; padding: 10px; border: 1px solid #aabbb5; border-radius: 7px; color: var(--green-dark); text-align: center; text-decoration: none; }
+.main { width: 100%; max-width: 1600px; min-width: 0; box-sizing: border-box; margin: 0 auto; padding: 28px 30px 48px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 70px; margin: -28px -30px 20px; padding: 10px 30px; border-bottom: 1px solid var(--line); background: #fff; box-sizing: border-box; }
+.searchBox { display: flex; align-items: center; gap: 9px; width: min(330px, 42%); height: 42px; padding: 0 12px; border: 1px solid #aebbb5; border-radius: 8px; color: #66736d; box-sizing: border-box; }
+.searchBox > span { font-size: 21px; line-height: 1; }
+.searchBox input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; }
+.topbarActions { display: flex; align-items: center; gap: 13px; }
+.newListingButton, .messagesButton, .accountButton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; border-radius: 8px; font: inherit; cursor: pointer; }
+.newListingButton { padding: 0 15px; border: 1px solid var(--green); background: var(--green); color: white; font-size: 12px; font-weight: 600; }
+.messagesButton { width: 40px; border: 1px solid #9eb1aa; background: white; color: var(--green-dark); font-size: 17px; }
+.accountButton { padding: 0; border: 0; background: transparent; color: var(--text); font-size: 12px; }
+.smallAvatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #e5eeea; color: var(--green-dark); font-size: 10px; font-weight: 700; }
+@media (max-width: 1050px) { .dashboard { grid-template-columns: 185px minmax(0, 1fr); } .main { padding: 22px 20px 40px; } .topbar { margin: -22px -20px 18px; padding-inline: 20px; } }
+@media (max-width: 760px) {
+    .dashboard { display: block; min-height: auto; }
+    .sidebar { position: static; min-height: 0; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sidebarTop { padding: 0 4px 12px; }
+    .logo { width: 135px; }
+    .sideNav { flex-direction: row; overflow-x: auto; gap: 5px; }
+    .navItem { flex: 0 0 auto; width: auto; padding: 9px 11px; white-space: nowrap; }
+    .navDivider, .sidebarHelp { display: none; }
+    .main { padding: 18px 14px 32px; }
+    .topbar { flex-wrap: wrap; margin: -18px -14px 16px; padding: 12px 14px; }
+    .searchBox { width: 100%; }
+    .topbarActions { width: 100%; justify-content: space-between; }
+    .accountButton > span:nth-child(2) { max-width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+
+.accountMenuWrapper {
+    position: relative;
+}
+
+.accountButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.accountCaret {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.accountCaretOpen {
+    transform: rotate(180deg);
+}
+
+.accountDropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e5e8e4;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.accountDropdown button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #41605b;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.accountDropdown button:hover {
+    background: #f4f0e5;
+}
+
+.dropdownDivider {
+    height: 1px;
+    background: #e5e8e4;
+    margin: 6px 0;
+}
+
+.accountDropdown .logoutItem {
+    color: #c0392b;
+}

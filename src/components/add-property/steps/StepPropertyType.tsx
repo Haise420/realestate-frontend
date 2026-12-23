@@ -1,10 +1,10 @@
+
 import PropertyTypeGrid from "../property-type/PropertyTypeGrid";
 import styles from "./StepPropertyType.module.css";
 
 import SaleIcon from "../../../assets/icons/SaleIcon";
 import RentIcon from "../../../assets/icons/RentIcon";
 import DailyIcon from "../../../assets/icons/DailyIcon";
-
 
 type StepPropertyTypeProps = {
   selectedType: string;
@@ -20,15 +20,18 @@ const StepPropertyType = ({
   onListingTypeSelect,
 }: StepPropertyTypeProps) => {
   return (
-    <section>
-      <h2>Šta želite da oglasite?</h2>
-      <p>Izaberite tip nekretnine koji želite da oglasite.</p>
+    <section className={styles.stepPropertyType}>
+      <div className={styles.intro}>
+        <h2>Šta želite da oglasite?</h2>
+        <p>
+          Izaberite tip nekretnine koji želite da oglasite.
+        </p>
+      </div>
 
       <div className={styles.propertyTypeWrap}>
         <h3>Vrsta oglasa</h3>
 
         <div className={styles.propertyType}>
-
           <button
             type="button"
             className={
@@ -71,8 +74,6 @@ const StepPropertyType = ({
             <DailyIcon />
             Stan na dan
           </button>
-
-
         </div>
       </div>
 

@@ -32,7 +32,7 @@ export const agenciesMegaMenu: MegaMenuConfig = {
                 },
                 {
                     label: "Profil korisnika",
-                    href: "/profile",
+                    href: "/moj-nalog",
                 },
                 {
                     label: "Kontaktiraj prodaju",
@@ -74,7 +74,7 @@ export const agenciesMegaMenu: MegaMenuConfig = {
 
         button: {
             label: "Postavi oglas",
-            href: "/add-property",
+            href: "/dodaj-nekretninu",
         },
     },
 };

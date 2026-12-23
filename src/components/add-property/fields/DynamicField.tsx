@@ -1,10 +1,9 @@
 import { FIELD_TYPES } from "../../../config/fieldTypes";
 import { FIELD_LABELS } from "../../../config/fieldLabels";
 import { FIELD_CHOICES_MAP } from "../../../config/fieldChoicesMap";
-import { REQUIRED_FIELDS } from "../../../config/fieldRequired";
-
+import { isFieldRequired } from "../../../config/fieldRequired";
+import { APARTMENT_STRUCTURE_CONFIG } from "../../../config/apartmentCategoryMap";
 import styles from "./DynamicField.module.css";
-
 import CustomSelect from "./CustomSelect";
 import CustomMultiSelect from "./CustomMultiSelect";
 import CustomTextArea from "./CustomTextArea";
@@ -14,6 +13,7 @@ type DynamicFieldProps = {
   value: any;
   choices: any;
   onChange: (value: any) => void;
+  category?: string;
 };
 
 const DynamicField = ({
@@ -21,12 +21,28 @@ const DynamicField = ({
   value,
   choices,
   onChange,
+  category
 }: DynamicFieldProps) => {
   const type = FIELD_TYPES[field];
   const choiceKey = FIELD_CHOICES_MAP[field];
   const options = choices[choiceKey];
+  const apartmentConfig =
+    field === "structure"
+      ? APARTMENT_STRUCTURE_CONFIG[category || ""]
+      : undefined;
 
-  const isRequired = REQUIRED_FIELDS.has(field);
+  const fieldOptions = apartmentConfig
+    ? Object.fromEntries(
+        apartmentConfig.options
+          .filter((option) =>
+            Object.prototype.hasOwnProperty.call(options || {}, option)
+          )
+          .map((option) => [option, options[option]])
+      )
+    : options;
+
+  
+  const isRequired = isFieldRequired(field, category);
   const label = FIELD_LABELS[field] || field;
 
   if (type === "room-type") {
@@ -40,7 +56,7 @@ const DynamicField = ({
         </label>
 
         <div className={styles.roomType}>
-          {Object.entries(options || {}).map(
+          {Object.entries(fieldOptions  || {}).map(
             ([optionValue, label]) => (
               <button
                 key={optionValue}
@@ -78,6 +94,7 @@ const DynamicField = ({
             placeholder="Površina zemljišta"
             onChange={(e) => onChange(e.target.value)}
             required={isRequired}
+            type="number"
           />
 
           <span>ar</span>
@@ -103,6 +120,7 @@ const DynamicField = ({
             placeholder="Cena"
             onChange={(e) => onChange(e.target.value)}
             required={isRequired}
+            type="number"
           />
 
           <span>EUR</span>
@@ -128,6 +146,7 @@ const DynamicField = ({
             placeholder="Kvadratura"
             onChange={(e) => onChange(e.target.value)}
             required={isRequired}
+            type="number"
           />
 
           <span>m2</span>
@@ -157,6 +176,43 @@ const DynamicField = ({
       </div>
     );
   }
+
+  if (type === "integer") {
+  return (
+    <div className={styles.standardInputField}>
+      <label>
+        
+        {isRequired && (
+          <span className={styles.required}>*</span>
+        )}
+      </label>
+
+      <input
+        className={styles.standardInput}
+        name={field}
+        type="number"
+        inputMode="numeric"
+        step="1"
+        min="0"
+        value={value ?? ""}
+        placeholder={label}
+        onChange={(e) => {
+          const inputValue = e.target.value;
+
+          if (inputValue === "") {
+            onChange("");
+            return;
+          }
+
+          if (/^\d+$/.test(inputValue)) {
+            onChange(Number(inputValue));
+          }
+        }}
+        required={isRequired}
+      />
+    </div>
+  );
+}
 
   if (type === "textarea") {
     return (

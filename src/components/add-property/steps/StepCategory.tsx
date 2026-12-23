@@ -4,7 +4,8 @@ import DynamicSection from "../fields/DynamicSection";
 import styles from "./StepCategory.module.css";
 import keyIcon from "../../../assets/images/key-icon.png";
 import { formatPropertyType } from "../../../utils/formatText";
-import { CATEGORY_TO_APARTMENT_TYPE } from "../../../config/apartmentCategoryMap";
+import { APARTMENT_STRUCTURE_CONFIG } from "../../../config/apartmentCategoryMap";
+import { useEffect } from "react";
 
 const getCategoryGroup = (
   category: string,
@@ -51,6 +52,31 @@ const StepCategory = ({
       section.section === "Lokacija"
   );
 
+  
+useEffect(() => {
+  const config = APARTMENT_STRUCTURE_CONFIG[form.category];
+
+  if (!config) {
+    if (form.structure) {
+      updateField("structure", "");
+    }
+    return;
+  }
+
+  if (
+    !config.options.includes(form.apartment_type) &&
+    form.apartment_type !== config.defaultValue
+  ) {
+    updateField("apartment_type", config.defaultValue);
+  }
+}, [
+  form.category,
+  form.apartment_type,
+  form.structure,
+  updateField,
+]);
+
+
   return (
     <section>
       <div className={styles.basicInfoWrap}>
@@ -92,19 +118,20 @@ const StepCategory = ({
         category={form.category}
         choices={choices}
         onChange={(category) => {
-          const newType =
-            getCategoryGroup(category, choices) || form.type;
+        const newType =
+          getCategoryGroup(category, choices) || form.type;
 
-          updateField("category", category);
-          updateField("type", newType);
+        updateField("category", category);
+        updateField("type", newType);
 
-          const apartmentType =
-            CATEGORY_TO_APARTMENT_TYPE[category];
+        const apartmentConfig =
+          APARTMENT_STRUCTURE_CONFIG[category];
 
-          if (apartmentType) {
-            updateField("apartment_type", apartmentType);
-          }
-        }}
+        updateField(
+          "structure",
+          apartmentConfig?.defaultValue || ""
+        );
+      }}
       />
 
       {basicSections.map((section: any) => (

@@ -83,7 +83,7 @@ export default function LoginPage() {
                             type="button"
                             className={styles.registerButton}
                             onClick={() =>
-                                navigate("/register")
+                                navigate("/registracija")
                             }
                         >
                             Napravite nalog

@@ -23,12 +23,12 @@ export const marketplaceNavbar = {
         },
         {
             label: "Agencije",
-            href: "/agencies"
+            href: "/agencije",
         }
     ],
 
     cta: {
         label: "Postavi oglas",
-        href: "/add-property"
+        href: "/dodaj-nekretninu"
     }
 };

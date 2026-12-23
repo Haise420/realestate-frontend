@@ -5,7 +5,7 @@ type PropertyBreadcrumbsProps = {
 };
 
 export default function PropertyBreadcrumbs({
-  property,
+  property: _property,
 }: PropertyBreadcrumbsProps) {
   return null;
 }
