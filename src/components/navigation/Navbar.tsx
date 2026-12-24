@@ -49,13 +49,13 @@ function Navbar({ introFinished, config }: NavbarProps) {
     if (!accessToken) {
             navigate("/prijava", {
                 state: {
-                    from: "/dodaj-oglas",
+                    from: "/dodaj-nekretninu",
                 },
             });
             return;
         }
 
-        navigate("/dodaj-oglas");
+        navigate("/dodaj-nekretninu");
     };
 
     // User information

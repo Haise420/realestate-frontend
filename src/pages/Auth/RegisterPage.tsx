@@ -169,7 +169,26 @@ export default function RegisterPage() {
             setLoading(true);
             setError("");
 
-            await register(form);
+            const payload = {
+                email: form.email,
+                password: form.password,
+                first_name: form.first_name,
+                last_name: form.last_name,
+                cell_phone: form.cell_phone,
+                address: form.address,
+                city: form.city,
+                postal_code: form.postal_code,
+                client_type: clientType,
+
+                ...(clientType === "agencija" && {
+                    agency_title: form.agency_title,
+                    broker_registration_number: form.broker_registration_number,
+                    business_phone: form.business_phone,
+                    agency_postal_code: form.agency_postal_code,
+                }),
+            };
+
+            await register(payload);
 
             navigate("/potvrda-email", {
                 state: {
