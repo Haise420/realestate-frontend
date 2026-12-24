@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FeaturedAgencies from "../../components/home/FeaturedAgencies";
 import IntroHero from "../../components/home/IntroHero";
@@ -14,7 +13,7 @@ export default function DashboardPage() {
     const INTRO_KEY = "intro_until";
 
     const [searchParams, setSearchParams] = useSearchParams();
-
+       
     const showHeroSearch =
         searchParams.get("mode") === "search";
 
@@ -27,6 +26,17 @@ export default function DashboardPage() {
 
         return Date.now() < Number(expires);
     });
+
+    useEffect(() => {
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+        if (isMobile) {
+            setIntroFinished(true);
+            localStorage.setItem(INTRO_KEY, "0");
+        }
+    }, []);
+
+    
 
     const handleIntroFinish = () => {
         const threeDays =

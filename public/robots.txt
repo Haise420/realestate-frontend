@@ -1,0 +1,17 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /prijava
+Disallow: /registracija
+Disallow: /moj-nalog
+Disallow: /moje-nekretnine
+Disallow: /moji-sastanci
+Disallow: /poruke
+Disallow: /placanja
+Disallow: /podrska
+Disallow: /podesavanja
+Disallow: /dodaj-nekretninu
+Disallow: /izmeni-oglas/
+
+Sitemap: https://nadjigajbu.com/sitemap.xml

@@ -43,7 +43,20 @@ function Navbar({ introFinished, config }: NavbarProps) {
     const [, setIsMenuZoneHovered] = useState(false);
 
     const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const handleAddProperty = () => {
+    const accessToken = localStorage.getItem("access");
 
+    if (!accessToken) {
+            navigate("/prijava", {
+                state: {
+                    from: "/dodaj-oglas",
+                },
+            });
+            return;
+        }
+
+        navigate("/dodaj-oglas");
+    };
 
     // User information
     const fullName = user
@@ -174,7 +187,7 @@ function Navbar({ introFinished, config }: NavbarProps) {
                     <button
                         type="button"
                         className={styles["add-property"]}
-                        onClick={() => navigate("/dodaj-nekretninu")}
+                        onClick={handleAddProperty}
                     >
                         <img src={addPropertyImg} alt="Postavi oglas" />
                         Postavi oglas

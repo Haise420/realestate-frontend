@@ -5,6 +5,7 @@ import heroImage from "../../assets/images/logo-realistic.png";
 import addPropertyImg from "../../assets/images/add-property.png";
 import CountUp from "../common/CountUp";
 import searchIcon from "../../assets/images/search-icon.png";
+import { useNavigate } from "react-router-dom";
 
 type HeroProps = {
     onSearch: () => void;
@@ -28,7 +29,26 @@ function Hero({ onSearch }: HeroProps) {
         );
 
         return true;
+
+
     });
+
+    const navigate = useNavigate();
+
+    const handleAddProperty = () => {
+        const accessToken = localStorage.getItem("access");
+
+        if (!accessToken) {
+            navigate("/prijava", {
+                state: {
+                    from: "/dodaj-oglas",
+                },
+            });
+            return;
+        }
+
+        navigate("/dodaj-oglas");
+    };
 
     return (
         <section
@@ -56,7 +76,7 @@ function Hero({ onSearch }: HeroProps) {
                 <div className={styles["hero-actions"]}>
                     <button
                         className={styles["add-property"]}
-                        onClick={onSearch}
+                        onClick={handleAddProperty}
                     >
                         <img
                             src={addPropertyImg}

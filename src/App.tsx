@@ -19,9 +19,10 @@ import ProfilePlaceholderPage from "./pages/Profile/ProfilePlaceholderPage";
 import SettingsPage from "./pages/Profile/SettingsPage";
 import ProfileMeetingsPage from "./pages/Profile/MeetingsPage";
 import AgenciesPage from "./pages/Agencies/AgenciesPage";
-
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 import EditPropertyPage from "./pages/Property/EditPropertyPage";
 import MessagesPage from "./pages/Profile/MessagesPage";
+import EmailVerificationPage from "./pages/Auth/EmailVerificationPage";
 
 // unutar Routes:
 
@@ -37,13 +38,19 @@ function App() {
           {/* Autentifikacija */}
           <Route path="/prijava" element={<LoginPage />} />
           <Route path="/registracija" element={<RegisterPage />} />
+          <Route path="/potvrda-email" element={<EmailVerificationPage />} />
 
           {/* Pretraga */}
           <Route path="/pretraga" element={<SearchPage />} />
 
           {/* Nekretnine */}
           <Route path="/nekretnina/:id" element={<PropertyPage />} />
-          <Route path="/dodaj-nekretninu" element={<AddPropertyPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route
+                  path="/dodaj-nekretninu"
+                  element={<AddPropertyPage />}
+              />
+          </Route>
           <Route
             path="/izmeni-oglas/:propertyId"
             element={<EditPropertyPage />}

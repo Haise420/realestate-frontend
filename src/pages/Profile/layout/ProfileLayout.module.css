@@ -24,7 +24,7 @@
 .sidebarHelp strong { font-weight: 600; }
 .sidebarHelp p { color: var(--muted); margin: 8px 0 12px; }
 .helpContact { display: block; padding: 10px; border: 1px solid #aabbb5; border-radius: 7px; color: var(--green-dark); text-align: center; text-decoration: none; }
-.main { width: 100%; max-width: 1600px; min-width: 0; box-sizing: border-box; margin: 0 auto; padding: 28px 30px 48px; }
+.main { width: 100%; min-width: 0; box-sizing: border-box; margin: 0 auto; padding: 28px 30px 48px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 70px; margin: -28px -30px 20px; padding: 10px 30px; border-bottom: 1px solid var(--line); background: #fff; box-sizing: border-box; }
 .searchBox { display: flex; align-items: center; gap: 9px; width: min(330px, 42%); height: 42px; padding: 0 12px; border: 1px solid #aebbb5; border-radius: 8px; color: #66736d; box-sizing: border-box; }
 .searchBox > span { font-size: 21px; line-height: 1; }
