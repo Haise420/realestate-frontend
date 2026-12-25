@@ -47,12 +47,7 @@ function getImageUrl(property: MyProperty) {
 
     if (!image) return null;
 
-    const imageUrl =
-        image.thumbnail ||
-        image.medium ||
-        image.image;
-
-    if (imageUrl.startsWith("http")) return imageUrl;
+    const imageUrl = image.thumbnail || image.medium || image.image;
 
     return new URL(imageUrl, window.location.origin).toString();
 }
