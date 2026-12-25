@@ -127,3 +127,19 @@ export const logout = () => {
     localStorage.removeItem("access");
     localStorage.removeItem("refresh");
 };
+
+export interface EmailVerificationResponse {
+    detail: string;
+}
+
+export const verifyEmail = async (
+    email: string,
+    code: string
+) => {
+    const res = await api.post("auth/verify-email/", {
+        email: email.trim(),
+        code,
+    });
+
+    return res.data;
+};

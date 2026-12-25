@@ -7,7 +7,7 @@ import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
 
 import styles from "./EmailVerificationPage.module.css";
 import authInterior from "../../assets/images/auth-interior.png";
-
+import { verifyEmail } from "../../api/auth.ts"
 // Kasnije ćemo povezati sa backend OTP endpointima.
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN = 60;
@@ -90,33 +90,37 @@ export default function EmailVerificationPage() {
         inputRefs.current[nextIndex]?.focus();
     };
 
-    const handleSubmit = async () => {
-        const verificationCode = code.join("");
+   const handleSubmit = async () => {
+    const verificationCode = code.join("");
 
-        if (verificationCode.length !== OTP_LENGTH) {
-            setError("Unesite svih šest cifara koda.");
-            return;
-        }
+    if (verificationCode.length !== OTP_LENGTH) {
+        setError("Unesite svih šest cifara koda.");
+        return;
+    }
 
-        try {
-            setLoading(true);
-            setError("");
+    try {
+        setLoading(true);
+        setError("");
 
-            // TODO: Povezati sa backend endpointom za potvrdu OTP koda.
-            console.log("VERIFY EMAIL:", {
+        await verifyEmail(email, verificationCode);
+
+        navigate("/prijava", {
+            replace: true,
+            state: {
                 email,
-                code: verificationCode,
-            });
+                verified: true,
+            },
+        });
 
-        } catch (err: any) {
-            setError(
-                err.response?.data?.detail ||
-                "Kod nije ispravan ili je istekao."
-            );
-        } finally {
-            setLoading(false);
-        }
-    };
+    } catch (err: any) {
+        setError(
+            err.response?.data?.detail ||
+            "Kod nije ispravan ili je istekao."
+        );
+    } finally {
+        setLoading(false);
+    }
+};
 
     const handleResend = async () => {
         if (countdown > 0 || resendLoading) return;
