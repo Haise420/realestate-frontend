@@ -1,5 +1,5 @@
 import styles from "./IntroHero.module.css";
-import heroImage from "../../assets/images/logo-realistic.png";
+import heroImage from "../../assets/images/logo-realistic.webp";
 
 type IntroHeroProps = {
     onFinish: () => void;

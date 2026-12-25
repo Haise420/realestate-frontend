@@ -1,120 +1,169 @@
+
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 import { getProperty, getChoices } from "../../api/property";
+import { createConversation } from "../../api/messages";
 
 import Navbar from "../../components/navigation/Navbar";
+import SEO from "../../components/seo/SEO";
 import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
+
 import type { Property } from "../../types/property";
 import PropertyBreadcrumbs from "../../components/view-property/PropertyBreadcrumbs";
 import PropertyGallery from "../../components/view-property/PropertyGallery";
 import PropertySummary from "../../components/view-property/PropertySummary";
-
 import PropertyDetails from "../../components/view-property/PropertyDetails";
 import PropertyDescription from "../../components/view-property/PropertyDescription";
 import PropertyContactCard from "../../components/view-property/PropertyContactCard";
-import { useNavigate } from "react-router-dom";
-import { createConversation } from "../../api/messages";
-import styles from "./PropertyPage.module.css";
+
 import { useAuth } from "../../context/AuthContext";
+import styles from "./PropertyPage.module.css";
+
+const SITE_URL = "https://nadjigajbu.com";
+
+const LISTING_LABELS: Record<string, string> = {
+    prodaja: "na prodaju",
+    iznajmljivanje: "za izdavanje",
+    stan_na_dan: "za izdavanje na dan",
+    novogradnja: "u novogradnji",
+};
+
+function createPropertyDescription(property: Property) {
+    const listing = LISTING_LABELS[property.listing_type] || property.listing_type;
+    const parts = [
+        property.category_name,
+        listing,
+        property.city,
+        property.area ? `${property.area} m²` : null,
+        property.price ? `${property.price.toLocaleString("sr-RS")} €` : null,
+    ].filter(Boolean);
+
+    const details = parts.join(", ");
+    const description = property.description
+        ?.replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const result = description
+        ? `${details}. ${description}`
+        : `Pogledajte oglas: ${property.title}. ${details}. Pronađite više nekretnina na NadjiGajbu.`;
+
+    return result.length > 160 ? `${result.slice(0, 157).trim()}...` : result;
+}
 
 export default function PropertyPage() {
-  const { id } = useParams();
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [property, setProperty] = useState<Property | null>(null);
-  const [choices, setChoices] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+    const { id } = useParams();
+    useAuth();
+    const navigate = useNavigate();
 
-  const handleSendMessage = async () => {
-      if (!property) return;
-      console.log("PROPERTY CLIENT ID:", property.client.id);
-      console.log("AUTH USER:", user);
-      console.log("AUTH USER ID:", user?.id);
-      try {
-          const conversation = await createConversation(property.client.id);
+    const [property, setProperty] = useState<Property | null>(null);
+    const [choices, setChoices] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
 
-          navigate("/poruke", {
-              state: {
-                  conversationId: conversation.id,
-              },
-          });
-      } catch (error) {
-          console.error("Greška pri otvaranju razgovora:", error);
-      }
-  };
+    const handleSendMessage = async () => {
+        if (!property) return;
 
-  useEffect(() => {
+        try {
+            const conversation = await createConversation(property.client.id);
+
+            navigate("/poruke", {
+                state: {
+                    conversationId: conversation.id,
+                },
+            });
+        } catch (error) {
+            console.error("Greška pri otvaranju razgovora:", error);
+        }
+    };
+useEffect(() => {
     if (!id) return;
 
-    Promise.all([
-      getProperty(id),
-      getChoices(),
-    ])
-      .then(([propertyResponse, choicesResponse]) => {
-        setProperty(propertyResponse.data);
-        setChoices(choicesResponse.data);
-      })
-      .catch((error) => {
-        console.error("Greška pri učitavanju oglasa:", error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [id]);
+    let cancelled = false;
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+    Promise.all([getProperty(id), getChoices()])
+        .then(([propertyResponse, choicesResponse]) => {
+            if (cancelled) return;
+            setProperty(propertyResponse.data);
+            setChoices(choicesResponse.data);
+        })
+        .catch((error) => {
+            if (cancelled) return;
+            console.error("Greška pri učitavanju oglasa:", error);
+            setProperty(null);
+        })
+        .finally(() => {
+            if (!cancelled) setLoading(false);
+        });
 
-  if (!property) {
-    return <p>Nema oglasa</p>;
-  }
+    return () => {
+        cancelled = true;
+    };
+}, [id]);
 
- 
-return (
-    <>
-        <Navbar
-            introFinished={true}
-            config={marketplaceNavbar}
-        />
+    if (loading) {
+        return <p>Učitavanje oglasa...</p>;
+    }
 
-        <main className={styles.page}>
-            <div className={styles.pageWrapper}>
+    if (!property) {
+        return <p>Nema oglasa.</p>;
+    }
 
-                <PropertyBreadcrumbs property={property} />
+   
 
-                {/* GALLERY */}
-                <PropertyGallery property={property} />
+    const seoTitle = `${property.title} | ${property.city} | NadjiGajbu`;
 
-                {/* SUMMARY + CONTACT + DESCRIPTION */}
-                <div className={styles.contentSection}>
+    const seoDescription = createPropertyDescription(property);
 
-                    <div className={styles.mainColumn}>
-                        <PropertySummary property={property} />
+    const mainImage =
+        property.images.find((image) => image.is_main) ||
+        property.images[0];
 
-                        <PropertyDescription property={property} />
+    const imagePath = mainImage?.large || mainImage?.medium || mainImage?.image;
+
+    const seoImage = imagePath
+        ? imagePath.startsWith("http")
+            ? imagePath
+            : `${SITE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`
+        : undefined;
+
+    return (
+        <>
+            <SEO
+                title={seoTitle}
+                description={seoDescription}
+                canonical={`/nekretnina/${property.id}`}
+                image={seoImage}
+            />
+
+            <Navbar introFinished={true} config={marketplaceNavbar} />
+
+            <main className={styles.page}>
+                <div className={styles.pageWrapper}>
+                    <PropertyBreadcrumbs property={property} />
+
+                    <PropertyGallery property={property} />
+
+                    <div className={styles.contentSection}>
+                        <div className={styles.mainColumn}>
+                            <PropertySummary property={property} />
+                            <PropertyDescription property={property} />
+                        </div>
+
+                        <aside className={styles.rightColumn}>
+                            <PropertyContactCard
+                                property={property}
+                                onSendMessage={handleSendMessage}
+                            />
+                        </aside>
                     </div>
 
-                    <aside className={styles.rightColumn}>
-                        <PropertyContactCard
-                            property={property}
-                            onSendMessage={handleSendMessage}
-                        />
-                    </aside>
-
+                    <PropertyDetails
+                        property={property}
+                        choices={choices}
+                    />
                 </div>
-
-                {/* PROPERTY DETAILS */}
-                <PropertyDetails
-                    property={property}
-                    choices={choices}
-                />
-
-            </div>
-        </main>
-    </>
-);
-
-
+            </main>
+        </>
+    );
 }

@@ -87,13 +87,15 @@ export default function PropertyContactCard({
             <div className={styles.profileHeader}>
                 <div className={styles.identity}>
                     <div className={styles.avatar}>
-                        {isAgency && agency?.logo ? (
+                       {isAgency && agency?.logo ? (
                             <img
                                 src={agency.logo}
-                                alt={agency.title}
+                                alt={`Logo agencije ${agency.title}`}
+                                loading="lazy"
+                                decoding="async"
                             />
                         ) : (
-                            initials
+                            <span aria-hidden="true">{initials}</span>
                         )}
                     </div>
 
@@ -114,7 +116,7 @@ export default function PropertyContactCard({
 
                 {isAgency && agency?.approved && (
                     <div className={styles.verifiedBadge}>
-                        <ShieldCheck size={17} weight="fill" />
+                        <ShieldCheck size={17} weight="fill" aria-hidden="true"  />
                         Verifikovana
                     </div>
                 )}
@@ -127,7 +129,7 @@ export default function PropertyContactCard({
                 {isAgency && agency?.city && (
                     <div className={styles.infoRow}>
                         <span className={styles.infoLabel}>
-                            <MapPin size={17} />
+                            <MapPin size={17} aria-hidden="true"  />
                             Lokacija
                         </span>
 
@@ -138,7 +140,7 @@ export default function PropertyContactCard({
                 {!isAgency && (
                     <div className={styles.infoRow}>
                         <span className={styles.infoLabel}>
-                            <User size={17} />
+                            <User size={17} aria-hidden="true" />
                             Oglašivač
                         </span>
 
@@ -149,7 +151,7 @@ export default function PropertyContactCard({
                 {isAgency && agency?.created_at && (
                     <div className={styles.infoRow}>
                         <span className={styles.infoLabel}>
-                            <CalendarBlank size={17} />
+                            <CalendarBlank size={17}  aria-hidden="true"  />
                             Član od
                         </span>
 

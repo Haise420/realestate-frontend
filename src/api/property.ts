@@ -1,5 +1,5 @@
 import api from "./axios";
-
+import type { PropertyImage } from "../types/property";
 
 export const getChoices = () => {
     return api.get("/choices/");
@@ -82,11 +82,7 @@ export interface MyProperty {
     status: "active" | "pending" | "inactive" | "rejected";
     last_updated: string;
     created_at: string;
-    images: {
-        image: string;
-        is_main: boolean;
-        is_thumbnail: boolean;
-    }[];
+    images: PropertyImage[];
     category_name: string | null;
     type: string;
 }

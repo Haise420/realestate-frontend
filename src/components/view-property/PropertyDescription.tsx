@@ -9,9 +9,7 @@ type PropertyDescriptionProps = {
     property: Property;
 };
 
-export default function PropertyDescription({
-    property,
-}: PropertyDescriptionProps) {
+export default function PropertyDescription({ property }: PropertyDescriptionProps) {
     const description = property.description?.trim();
 
     if (!description) return null;
@@ -19,14 +17,17 @@ export default function PropertyDescription({
     const cleanDescription = DOMPurify.sanitize(description);
 
     return (
-        <section className={styles.description}>
+        <section className={styles.description} aria-labelledby="property-description-title">
             <div className={styles.header}>
-                <div className={styles.iconWrapper}>
+                <div className={styles.iconWrapper} aria-hidden="true">
                     <TextAlignLeft size={19} weight="regular" />
                 </div>
 
                 <div className={styles.heading}>
-                    <h2 className={styles.title}>Opis stana</h2>
+                    <h2 id="property-description-title" className={styles.title}>
+                        Opis nekretnine
+                    </h2>
+
                     <span className={styles.subtitle}>
                         Detaljne informacije o nekretnini
                     </span>

@@ -47,9 +47,14 @@ function getImageUrl(property: MyProperty) {
 
     if (!image) return null;
 
-    if (image.image.startsWith("http")) return image.image;
+    const imageUrl =
+        image.thumbnail ||
+        image.medium ||
+        image.image;
 
-    return `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"}${image.image}`;
+    if (imageUrl.startsWith("http")) return imageUrl;
+
+    return new URL(imageUrl, window.location.origin).toString();
 }
 
 function formatCity(city: string | null) {

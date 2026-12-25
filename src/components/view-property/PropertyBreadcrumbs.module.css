@@ -1,0 +1,52 @@
+
+.breadcrumbs {
+    box-sizing: border-box;
+    padding: 10px 0px;
+    font-size: 13px;
+    color: #858b89;
+}
+
+.breadcrumbs ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumbs li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-transform: capitalize;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+    content: "/";
+    color: #b0b7b4;
+}
+
+.breadcrumbs a {
+    color: #41605b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover {
+    color: #263d39;
+    text-decoration: underline;
+}
+
+.breadcrumbs li[aria-current="page"] {
+    color: #263d39;
+    font-weight: 500;
+}
+
+.breadcrumbs li:last-child span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

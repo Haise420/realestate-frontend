@@ -40,11 +40,20 @@
     color: #777;
     font-size: 12px;
     text-transform: capitalize;
+    margin: 0;
 }
 
 .location svg {
     flex-shrink: 0;
     color: #41605b;
+}
+
+.details {
+    margin: 0;
+}
+
+.detailItem dd {
+    margin: 0;
 }
 
 /* PRICE */

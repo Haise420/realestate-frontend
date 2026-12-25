@@ -63,6 +63,49 @@
     color: #c44b4b;
 }
 
+.breadcrumb {
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #858b89;
+}
+
+.breadcrumb ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: "/";
+    color: #b0b7b4;
+}
+
+.breadcrumb a {
+    color: #41605b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: #263d39;
+    text-decoration: underline;
+}
+
+.breadcrumb li[aria-current="page"] {
+    color: #263d39;
+    font-weight: 500;
+}
+
 @media (max-width: 700px) {
     .page {
         width: min(100% - 24px, 550px);

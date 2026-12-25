@@ -135,9 +135,9 @@ const handleSearch = () => {
             <div className={styles.content}>
 
 
-                <h1>
+                <h2>
                     Nađi Gajbu<span className={styles.dot}>.</span>
-                </h1>
+                </h2>
 
                 <p>
                     Stanovi, kuće, placevi, apartmani i poslovni prostori,

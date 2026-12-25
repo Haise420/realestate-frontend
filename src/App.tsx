@@ -23,7 +23,8 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import EditPropertyPage from "./pages/Property/EditPropertyPage";
 import MessagesPage from "./pages/Profile/MessagesPage";
 import EmailVerificationPage from "./pages/Auth/EmailVerificationPage";
-
+import ForgotPasswordPage from "./pages/Auth/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/Auth/ResetPasswordPage";
 // unutar Routes:
 
 
@@ -39,6 +40,8 @@ function App() {
           <Route path="/prijava" element={<LoginPage />} />
           <Route path="/registracija" element={<RegisterPage />} />
           <Route path="/potvrda-email" element={<EmailVerificationPage />} />
+          <Route path="/zaboravljena-lozinka" element={<ForgotPasswordPage />} />
+          <Route path="/reset-lozinke" element={<ResetPasswordPage />} />
 
           {/* Pretraga */}
           <Route path="/pretraga" element={<SearchPage />} />

@@ -11,6 +11,23 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
+.titleRow h2 {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+}
+
+.listingsButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
 /* COVER */
 
 .cover {

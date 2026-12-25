@@ -9,6 +9,7 @@ import {
     Star,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
 import type { Agency } from "../../types/agency";
 import styles from "./AgencyCard.module.css";
 
@@ -21,21 +22,19 @@ const AgencyCard = ({ agency }: AgencyCardProps) => {
         .filter(Boolean)
         .join(", ");
 
-    const handleViewListings = () => {
-        window.location.href = `/pretraga?agencija=${agency.slug}`;
-    };
-
     return (
         <article className={styles.card}>
             <div className={styles.cover}>
                 {agency.cover_image ? (
                     <img
                         src={agency.cover_image}
-                        alt={agency.title}
+                        alt={`Naslovna fotografija agencije ${agency.title}`}
                         className={styles.coverImage}
+                        loading="lazy"
+                        decoding="async"
                     />
                 ) : (
-                    <div className={styles.coverPlaceholder}>
+                    <div className={styles.coverPlaceholder} aria-hidden="true">
                         <Building2 size={42} strokeWidth={1.6} />
                     </div>
                 )}
@@ -45,29 +44,32 @@ const AgencyCard = ({ agency }: AgencyCardProps) => {
                 {agency.logo ? (
                     <img
                         src={agency.logo}
-                        alt={`${agency.title} logo`}
+                        alt={`Logo agencije ${agency.title}`}
                         className={styles.logo}
+                        loading="lazy"
+                        decoding="async"
                     />
                 ) : (
-                    <Building2 size={34} strokeWidth={1.6} />
+                    <Building2 size={34} strokeWidth={1.6} aria-hidden="true" />
                 )}
             </div>
 
             <div className={styles.content}>
                 <div className={styles.heading}>
                     <div className={styles.titleRow}>
-                        <h3>{agency.title}</h3>
+                        <h2>{agency.title}</h2>
 
                         <BadgeCheck
                             size={16}
                             className={styles.verified}
                             fill="currentColor"
+                            aria-label="Verifikovana agencija"
                         />
                     </div>
 
                     {location && (
                         <p className={styles.location}>
-                            <MapPin size={14} />
+                            <MapPin size={14} aria-hidden="true" />
                             {location}
                         </p>
                     )}
@@ -79,37 +81,36 @@ const AgencyCard = ({ agency }: AgencyCardProps) => {
 
                 <div className={styles.info}>
                     <div className={styles.infoItem}>
-                        <List size={16} />
+                        <List size={16} aria-hidden="true" />
                         <span>{agency.properties_count} aktivnih oglasa</span>
                     </div>
 
                     {agency.rating != null && (
                         <div className={styles.infoItem}>
-                            <Star size={16} className={styles.star} fill="currentColor" />
+                            <Star size={16} className={styles.star} fill="currentColor" aria-hidden="true" />
                             <span>
                                 <strong>{agency.rating.toFixed(1)}</strong>
-                                {agency.reviews_count != null &&
-                                    ` (${agency.reviews_count} recenzija)`}
+                                {agency.reviews_count != null && ` (${agency.reviews_count} recenzija)`}
                             </span>
                         </div>
                     )}
 
                     {agency.response_time && (
                         <div className={styles.infoItem}>
-                            <Zap size={16} />
+                            <Zap size={16} aria-hidden="true" />
                             <span>Odgovara u roku {agency.response_time}</span>
                         </div>
                     )}
                 </div>
 
-                <button
-                    type="button"
-                    onClick={handleViewListings}
+                <Link
+                    to={`/pretraga?agencija=${encodeURIComponent(agency.slug)}`}
                     className={styles.listingsButton}
+                    aria-label={`Pogledajte oglase agencije ${agency.title}`}
                 >
                     Pogledaj oglase
-                    <ArrowLeft size={16} />
-                </button>
+                    <ArrowLeft size={16} aria-hidden="true" />
+                </Link>
             </div>
         </article>
     );

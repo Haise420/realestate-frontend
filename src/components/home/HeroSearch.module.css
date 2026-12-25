@@ -18,7 +18,7 @@
     text-align: center;
 }
 
-.content h1 {
+.content h2 {
     font-size: 7rem;
     margin-top: -30px;
     margin-bottom: 0rem;
@@ -236,7 +236,7 @@
         width: 100%;
     }
 
-    .content h1 {
+    .content h2 {
         font-size: clamp(2.8rem, 11vw, 3.8rem);
         line-height: 1.1;
         margin-top: 8px;
@@ -371,7 +371,7 @@
         padding-right: 12px;
     }
 
-    .content h1 {
+    .content h2 {
         font-size: 2.6rem;
     }
 

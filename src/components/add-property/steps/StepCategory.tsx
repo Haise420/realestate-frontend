@@ -64,14 +64,13 @@ useEffect(() => {
   }
 
   if (
-    !config.options.includes(form.apartment_type) &&
-    form.apartment_type !== config.defaultValue
+    !config.options.includes(form.structure) &&
+    form.structure !== config.defaultValue
   ) {
-    updateField("apartment_type", config.defaultValue);
+    updateField("structure", config.defaultValue);
   }
 }, [
   form.category,
-  form.apartment_type,
   form.structure,
   updateField,
 ]);
