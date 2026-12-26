@@ -75,21 +75,6 @@ export const forgotPassword = async (email: string) => {
     return res.data;
 };
 
-// RESET PASSWORD
-
-export const resetPassword = async (
-    uid: string,
-    token: string,
-    newPassword: string
-) => {
-    const res = await api.post("auth/reset-password/", {
-        uid,
-        token,
-        new_password: newPassword,
-    });
-
-    return res.data;
-};
 
 // CHANGE PASSWORD
 
@@ -140,6 +125,16 @@ export const verifyEmail = async (
         email: email.trim(),
         code,
     });
+
+    return res.data;
+};
+
+export const resetPassword = async (data: {
+    uid: string;
+    token: string;
+    new_password: string;
+}) => {
+    const res = await api.post("auth/reset-password/", data);
 
     return res.data;
 };

@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-
+import { resendVerification } from "../../api/auth";
 import Navbar from "../../components/navigation/Navbar";
 import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
 
@@ -122,29 +122,33 @@ export default function EmailVerificationPage() {
     }
 };
 
-    const handleResend = async () => {
-        if (countdown > 0 || resendLoading) return;
 
-        try {
-            setResendLoading(true);
-            setError("");
+const handleResend = async () => {
+    if (countdown > 0 || resendLoading) return;
 
-            // TODO: Povezati sa backend endpointom za ponovno slanje koda.
-            console.log("RESEND CODE:", email);
+    try {
+        setResendLoading(true);
+        setError("");
 
-            setCode(Array(OTP_LENGTH).fill(""));
-            setCountdown(RESEND_COOLDOWN);
-            inputRefs.current[0]?.focus();
+        const response = await resendVerification(email);
 
-        } catch (err: any) {
-            setError(
-                err.response?.data?.detail ||
-                "Nije moguće poslati novi kod."
-            );
-        } finally {
-            setResendLoading(false);
-        }
-    };
+        setCode(Array(OTP_LENGTH).fill(""));
+        setCountdown(RESEND_COOLDOWN);
+
+        inputRefs.current[0]?.focus();
+
+        console.log(response.detail);
+
+    } catch (err: any) {
+        setError(
+            err.response?.data?.detail ||
+            "Nije moguće poslati novi kod. Pokušajte ponovo."
+        );
+    } finally {
+        setResendLoading(false);
+    }
+};
+
 
     return (
         <>

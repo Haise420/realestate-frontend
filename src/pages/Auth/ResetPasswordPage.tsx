@@ -8,26 +8,29 @@ import { marketplaceNavbar } from "../../config/navbar/marketplaceNavbar";
 import styles from "./LoginPage.module.css";
 import authInterior from "../../assets/images/auth-interior.png";
 
+import { resetPassword } from "../../api/auth";
+
 export default function ResetPasswordPage() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
 
-    const uid = searchParams.get("uid");
-    const token = searchParams.get("token");
+    const uid = searchParams.get("uid") || "";
+    const token = searchParams.get("token") || "";
 
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(false);
-
-    const [showPassword, setShowPassword] = useState(false);
 
     const handleSubmit = async () => {
         setError("");
 
         if (!uid || !token) {
-            setError("Link za resetovanje lozinke nije ispravan.");
+            setError(
+                "Link za resetovanje lozinke nije ispravan ili je nepotpun."
+            );
             return;
         }
 
@@ -42,40 +45,30 @@ export default function ResetPasswordPage() {
         }
 
         if (password !== confirmPassword) {
-            setError("Lozinke se ne podudaraju.");
+            setError("Lozinke se ne poklapaju.");
             return;
         }
 
         try {
             setLoading(true);
 
-            const response = await fetch("/api/auth/reset-password/", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    uid,
-                    token,
-                    new_password: password,
-                }),
+            await resetPassword({
+                uid,
+                token,
+                new_password: password,
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.detail ||
-                    "Link je neispravan ili je istekao."
-                );
-            }
-
             setSuccess(true);
-        } catch (err) {
+            setPassword("");
+            setConfirmPassword("");
+
+        } catch (err: any) {
+            const data = err.response?.data;
+
             setError(
-                err instanceof Error
-                    ? err.message
-                    : "Došlo je do greške. Pokušajte ponovo."
+                data?.detail ||
+                data?.new_password?.[0] ||
+                "Link za resetovanje lozinke nije ispravan ili je istekao."
             );
         } finally {
             setLoading(false);
@@ -88,6 +81,7 @@ export default function ResetPasswordPage() {
 
             <main className={styles.page}>
                 <section className={styles.authPanel}>
+
                     <button
                         className={styles.closeButton}
                         onClick={() => navigate("/")}
@@ -100,10 +94,11 @@ export default function ResetPasswordPage() {
                         {!success ? (
                             <>
                                 <div className={styles.heading}>
-                                    <h1>Nova lozinka</h1>
+                                    <h1>Postavite novu lozinku</h1>
+
                                     <p>
-                                        Postavite novu lozinku za vaš
-                                        NadjiGajbu nalog.
+                                        Unesite novu lozinku za svoj nalog
+                                        i potvrdite je u drugom polju.
                                     </p>
                                 </div>
 
@@ -114,7 +109,7 @@ export default function ResetPasswordPage() {
 
                                     <input
                                         id="password"
-                                        type={showPassword ? "text" : "password"}
+                                        type="password"
                                         placeholder="Unesite novu lozinku"
                                         value={password}
                                         onChange={(e) =>
@@ -123,26 +118,13 @@ export default function ResetPasswordPage() {
                                         autoComplete="new-password"
                                     />
 
-                                    <div className={styles.passwordHeader}>
-                                        <label htmlFor="confirmPassword">
-                                            Potvrdite lozinku
-                                        </label>
-
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setShowPassword(!showPassword)
-                                            }
-                                        >
-                                            {showPassword
-                                                ? "Sakrij lozinku"
-                                                : "Prikaži lozinku"}
-                                        </button>
-                                    </div>
+                                    <label htmlFor="confirmPassword">
+                                        Ponovite novu lozinku
+                                    </label>
 
                                     <input
                                         id="confirmPassword"
-                                        type={showPassword ? "text" : "password"}
+                                        type="password"
                                         placeholder="Ponovite novu lozinku"
                                         value={confirmPassword}
                                         onChange={(e) =>
@@ -169,19 +151,20 @@ export default function ResetPasswordPage() {
                                         disabled={loading}
                                     >
                                         {loading
-                                            ? "Čuvanje..."
-                                            : "Promenite lozinku"}
+                                            ? "Menjanje lozinke..."
+                                            : "Promeni lozinku"}
                                     </button>
                                 </div>
                             </>
                         ) : (
                             <>
                                 <div className={styles.heading}>
-                                    <h1>Lozinka je promenjena</h1>
+                                    <h1>Lozinka je promenjena!</h1>
+
                                     <p>
                                         Vaša lozinka je uspešno promenjena.
-                                        Sada možete da se prijavite koristeći
-                                        novu lozinku.
+                                        Sada možete da se prijavite na svoj
+                                        nalog koristeći novu lozinku.
                                     </p>
                                 </div>
 
@@ -199,7 +182,9 @@ export default function ResetPasswordPage() {
 
                 <aside
                     className={styles.imagePanel}
-                    style={{ backgroundImage: `url(${authInterior})` }}
+                    style={{
+                        backgroundImage: `url(${authInterior})`,
+                    }}
                 />
             </main>
         </>
